@@ -33,6 +33,11 @@ export function h<K extends keyof HTMLElementTagNameMap>(
   return el;
 }
 
+/** Like el.replaceChildren(...), but skips null/false (handy for optional parts). */
+export function setChildren(el: Element, ...children: Child[]) {
+  el.replaceChildren(...children.filter((c): c is Node | string | number => c !== null && c !== undefined && c !== false).map((c) => (c instanceof Node ? c : String(c))));
+}
+
 /** A block of content text (keeps line breaks, auto-detects RTL/LTR per paragraph). */
 export function text(content: string, cls = 'content') {
   return h('div', { class: cls, dir: 'auto' }, content);

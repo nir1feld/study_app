@@ -4,6 +4,8 @@
 // course.json + questions.json that follow these types.
 // ============================================================================
 
+import type { Graph } from './lab/graph';
+
 /** courses/courses.json — the list of course folders to load. */
 export interface CourseIndex {
   courses: string[]; // folder names, e.g. ["algo1"]
@@ -16,6 +18,20 @@ export interface CourseInfo {
   code?: string;         // e.g. "234247"
   examDate?: string;     // ISO date "2026-12-08", used for a countdown
   topics: { id: string; label: string }[];
+  /** Optional algorithm lab (only for courses where it makes sense). */
+  lab?: {
+    algorithms: string[];    // ids from app/src/lab/algorithms.ts, e.g. ["bfs", "dijkstra"]
+    presets?: LabPreset[];   // fixed example graphs from the course material
+  };
+}
+
+/** A specific graph from the course to run an algorithm on. */
+export interface LabPreset {
+  id: string;
+  algorithm: string;
+  title: string;
+  note?: string; // what to notice
+  graph: Graph;
 }
 
 /** courses/<id>/questions.json */

@@ -6,6 +6,7 @@ import type { CourseInfo, FlashcardQuestion, Question, QuizQuestion, SourceKind 
 import { go, h } from '../ui';
 import { screen, topbar } from './common';
 import { flashcardsScreen } from './flashcards';
+import { labHomeScreen } from './lab';
 import { quizScreen } from './quiz';
 
 const questionCache = new Map<string, Question[]>();
@@ -71,6 +72,7 @@ export function courseScreen(course: CourseInfo): HTMLElement {
           `תרגול שאלות (${quizQs.length})`),
         h('button', { class: 'btn', disabled: cards.length === 0, onclick: () => go(() => flashcardsScreen(course, cards)) },
           `כרטיסיות (${cards.length})`),
+        course.lab ? h('button', { class: 'btn', onclick: () => go(() => labHomeScreen(course)) }, '🧪 מעבדת אלגוריתמים') : null,
         h('button', { class: 'btn', disabled: true }, 'מבחן בזמן — בקרוב'),
       ),
     );

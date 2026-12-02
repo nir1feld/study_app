@@ -169,3 +169,71 @@ h2 { font-size: 1.05rem; margin: 0 0 10px; }
 .big-score { font-size: 3rem; font-weight: 800; color: var(--accent); }
 
 .backup { margin-top: 36px; }
+
+/* ---- algorithm lab ---- */
+.tabs { display: flex; gap: 6px; background: var(--border); padding: 4px; border-radius: 12px; margin-bottom: 10px; }
+.tab { flex: 1; border: none; background: none; padding: 8px; border-radius: 9px; cursor: pointer; font-weight: 600; color: var(--muted); }
+.tab.on { background: var(--surface); color: var(--text); box-shadow: 0 1px 3px rgb(0 0 0 / 0.1); }
+
+.graph-box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 4px; }
+.graph { display: block; width: 100%; height: auto; direction: ltr; user-select: none; }
+.graph.tappable .node, .graph.tappable .edge { cursor: pointer; }
+
+.edge-line { stroke: var(--border); stroke-width: 0.9; stroke-linecap: round; transition: stroke 0.2s; }
+.edge-hit { stroke: transparent; stroke-width: 6; }
+.edge-w {
+  font-size: 3.6px; font-weight: 700; text-anchor: middle; fill: var(--muted);
+  paint-order: stroke; stroke: var(--surface); stroke-width: 1.4px;
+}
+.arrowhead { fill: var(--border); }
+.e-default .edge-line { stroke: var(--muted); stroke-opacity: 0.55; }
+.arrowhead.e-default { fill: var(--muted); fill-opacity: 0.55; }
+.e-tree .edge-line { stroke: var(--good); stroke-width: 1.8; }
+.arrowhead.e-tree { fill: var(--good); }
+.e-rejected .edge-line { stroke: var(--bad); stroke-dasharray: 1.6 1.4; stroke-opacity: 0.7; }
+.arrowhead.e-rejected { fill: var(--bad); }
+.e-active .edge-line { stroke: #f59f00; stroke-width: 2; }
+.arrowhead.e-active { fill: #f59f00; }
+.e-active .edge-w, .e-tree .edge-w { fill: var(--text); }
+.e-considered .edge-line { stroke: var(--accent); stroke-dasharray: 2 1.2; stroke-width: 1.2; }
+.arrowhead.e-considered { fill: var(--accent); }
+.e-faded .edge-line { stroke-opacity: 0.15; }
+.arrowhead.e-faded { fill-opacity: 0.15; }
+
+.node-hit { fill: transparent; }
+.node-circle { fill: var(--surface); stroke: var(--muted); stroke-width: 0.7; transition: fill 0.2s; }
+.node-id { font-size: 4px; font-weight: 700; text-anchor: middle; fill: var(--text); pointer-events: none; }
+.node-label {
+  font-size: 3.4px; font-weight: 700; text-anchor: middle; fill: var(--accent);
+  paint-order: stroke; stroke: var(--surface); stroke-width: 1.2px; pointer-events: none;
+}
+.n-frontier .node-circle { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1; }
+.n-done .node-circle { fill: var(--accent); stroke: var(--accent); }
+.n-done .node-id { fill: #fff; }
+.n-active .node-circle { fill: #f59f00; stroke: #f59f00; }
+.n-active .node-id { fill: #fff; }
+.n-removed .node-circle { fill: var(--bg); stroke-dasharray: 1 1; }
+.n-removed .node-id { fill: var(--muted); }
+.n-error .node-circle { fill: var(--bad); stroke: var(--bad); }
+.n-error .node-id { fill: #fff; }
+.n-error .node-label { fill: var(--bad); }
+
+.hint .node-circle { stroke: #f59f00; stroke-width: 1.6; stroke-dasharray: 1.5 1; }
+.hint .edge-line { stroke: #f59f00; stroke-width: 2; stroke-dasharray: 2 1; }
+.flash .node-circle { fill: var(--bad); }
+.flash .edge-line { stroke: var(--bad); stroke-width: 2.4; }
+
+.step-text { min-height: 3.2em; margin: 10px 0; padding: 10px 14px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
+.step-text .verdict { margin: 0 0 8px; padding: 6px 10px; }
+.done-text { margin-top: 8px; font-weight: 600; }
+.panel { display: grid; gap: 4px; margin-bottom: 6px; font-size: 0.92rem; }
+.panel-row { display: flex; justify-content: space-between; gap: 12px; }
+.panel-row > span:last-child { text-align: end; overflow-wrap: anywhere; }
+.controls .btn { margin: 6px 0; }
+.legend { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
+.lg { display: inline-block; width: 12px; height: 12px; border-radius: 50%; vertical-align: middle; }
+.lg-frontier { background: var(--accent-soft); border: 2px solid var(--accent); }
+.lg-done { background: var(--accent); }
+.lg-active { background: #f59f00; }
+.lg-tree { background: var(--good); border-radius: 2px; height: 4px; }
+.lg-rejected { background: var(--bad); border-radius: 2px; height: 4px; }

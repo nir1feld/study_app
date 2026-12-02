@@ -9,6 +9,105 @@
     { "id": "topo-sort", "label": "מיון טופולוגי" },
     { "id": "mst", "label": "עץ פורש מינימלי" },
     { "id": "shortest-paths", "label": "מסלולים קלים ביותר" },
-    { "id": "reductions", "label": "רדוקציות" }
-  ]
+    { "id": "reductions", "label": "רדוקציות" },
+    { "id": "exam-skills", "label": "כתיבת תשובה בבוחן" }
+  ],
+  "lab": {
+    "algorithms": ["bfs", "topo", "kruskal", "prim", "dijkstra", "bellman-ford"],
+    "presets": [
+      {
+        "id": "dijkstra-negative-lecture4",
+        "algorithm": "dijkstra",
+        "title": "דייקסטרה עם קשת שלילית (הרצאה 4)",
+        "note": "הדוגמה מהרצאה 4: b ננעל על 3, אבל המרחק האמיתי הוא 0. שימו לב מתי b יוצא מהתור ומתי c מוריד את a.",
+        "graph": {
+          "directed": true, "weighted": true, "source": "s",
+          "nodes": [
+            { "id": "s", "x": 12, "y": 36 },
+            { "id": "a", "x": 50, "y": 14 },
+            { "id": "c", "x": 50, "y": 60 },
+            { "id": "b", "x": 88, "y": 14 }
+          ],
+          "edges": [
+            { "from": "s", "to": "a", "w": 2 },
+            { "from": "s", "to": "c", "w": 4 },
+            { "from": "c", "to": "a", "w": -5 },
+            { "from": "a", "to": "b", "w": 1 }
+          ]
+        }
+      },
+      {
+        "id": "bf-negative-cycle",
+        "algorithm": "bellman-ford",
+        "title": "בלמן-פורד מזהה מעגל שלילי",
+        "note": "המעגל a→b→c→a שוקל 2−3+0 = −1. צפו איך בסיבוב n עדיין יש קשת שמתרפאת.",
+        "graph": {
+          "directed": true, "weighted": true, "source": "s",
+          "nodes": [
+            { "id": "s", "x": 12, "y": 36 },
+            { "id": "a", "x": 45, "y": 12 },
+            { "id": "b", "x": 88, "y": 36 },
+            { "id": "c", "x": 45, "y": 60 }
+          ],
+          "edges": [
+            { "from": "s", "to": "a", "w": 1 },
+            { "from": "a", "to": "b", "w": 2 },
+            { "from": "b", "to": "c", "w": -3 },
+            { "from": "c", "to": "a", "w": 0 },
+            { "from": "s", "to": "c", "w": 4 }
+          ]
+        }
+      },
+      {
+        "id": "bfs-hw2q1-claim4",
+        "algorithm": "bfs",
+        "title": "עץ BFS וקשת שאינה בעץ (ש״ב 2 שאלה 1)",
+        "note": "הדוגמה הנגדית לטענה 4: הקשת u–v לא בעץ. בלעדיה, u–x–v (אורך 2) קצר מהמסלול בעץ u–a–s–b–v (אורך 4).",
+        "graph": {
+          "directed": false, "weighted": false, "source": "s",
+          "nodes": [
+            { "id": "s", "x": 50, "y": 8 },
+            { "id": "a", "x": 25, "y": 26 },
+            { "id": "b", "x": 75, "y": 26 },
+            { "id": "u", "x": 25, "y": 48 },
+            { "id": "v", "x": 75, "y": 48 },
+            { "id": "x", "x": 50, "y": 66 }
+          ],
+          "edges": [
+            { "from": "s", "to": "a", "w": 1 },
+            { "from": "s", "to": "b", "w": 1 },
+            { "from": "a", "to": "u", "w": 1 },
+            { "from": "b", "to": "v", "w": 1 },
+            { "from": "u", "to": "v", "w": 1 },
+            { "from": "u", "to": "x", "w": 1 },
+            { "from": "x", "to": "v", "w": 1 }
+          ]
+        }
+      },
+      {
+        "id": "kruskal-two-triangles",
+        "algorithm": "kruskal",
+        "title": "שני משולשים (ש״ב 1 שאלה 2, טענה 4)",
+        "note": "העפ״מ שוקל 11. אחרי שתסיימו: החלפת 2←4 או 5←7 נותנת שני עצים שונים במשקל 13 – אין עץ “שני” יחיד.",
+        "graph": {
+          "directed": false, "weighted": true,
+          "nodes": [
+            { "id": "v", "x": 50, "y": 36 },
+            { "id": "a", "x": 14, "y": 12 },
+            { "id": "b", "x": 14, "y": 60 },
+            { "id": "c", "x": 86, "y": 12 },
+            { "id": "d", "x": 86, "y": 60 }
+          ],
+          "edges": [
+            { "from": "v", "to": "a", "w": 1 },
+            { "from": "a", "to": "b", "w": 2 },
+            { "from": "b", "to": "v", "w": 4 },
+            { "from": "v", "to": "c", "w": 3 },
+            { "from": "c", "to": "d", "w": 5 },
+            { "from": "d", "to": "v", "w": 7 }
+          ]
+        }
+      }
+    ]
+  }
 }
