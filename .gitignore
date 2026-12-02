@@ -1,0 +1,7 @@
+# dependencies & build output
+node_modules/
+dist/
+
+# course materials stay on this PC only (never published)
+courses/*/materials/
+*.pdf

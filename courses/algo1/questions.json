@@ -1,0 +1,176 @@
+{
+  "version": 1,
+  "questions": [
+    {
+      "id": "algo1-sample-mc-mst-claims",
+      "course": "algo1",
+      "topic": "mst",
+      "type": "multiple-choice",
+      "source": { "kind": "tutorial", "label": "תרגולים 2–3" },
+      "difficulty": 2,
+      "tags": ["sample"],
+      "prompt": "G גרף קשיר, לא מכוון וממושקל. אילו מהטענות הבאות נכונות?",
+      "multiSelect": true,
+      "choices": [
+        {
+          "text": "לכל שני עצים פורשים מינימליים של G יש אותה היסטוגרמת משקלים.",
+          "correct": true,
+          "explanation": "נכון – טענה מהתרגול: כל ה-MST-ים של גרף מכילים את אותו מספר קשתות מכל משקל."
+        },
+        {
+          "text": "קשת e נמצאת באיזשהו MST אם״ם אין מעגל שבו e היא הקשת הכבדה ממש (strictly).",
+          "correct": true,
+          "explanation": "נכון – זו האפיון מהתרגול. שימו לב ל-\"ממש\": אם e כבדה ביותר על מעגל אבל בשוויון, היא עדיין יכולה להיות ב-MST."
+        },
+        {
+          "text": "קשת e נמצאת בכל MST אם״ם e היא הקשת הקלה ביותר בגרף.",
+          "correct": false,
+          "explanation": "לא נכון. האפיון הנכון: e בכל MST אם״ם לכל מעגל שעובר דרך e יש קשת כבדה ממנה ממש. למשל גשר נמצא בכל MST בלי קשר למשקלו."
+        },
+        {
+          "text": "החלפת המשקלים בפונקציה ששומרת על סדר המשקלים לא משנה את קבוצת ה-MST-ים.",
+          "correct": true,
+          "explanation": "נכון – טענה מהתרגול: ה-MST תלוי רק בסדר היחסי של המשקלים (למשל קרוסקל רואה רק את הסדר)."
+        }
+      ]
+    },
+    {
+      "id": "algo1-sample-wa-int-weights",
+      "course": "algo1",
+      "topic": "shortest-paths",
+      "type": "which-algorithm",
+      "source": { "kind": "homework", "label": "ש״ב 2" },
+      "difficulty": 2,
+      "tags": ["sample"],
+      "prompt": "נתון גרף מכוון G=(V,E) עם משקלים שלמים בטווח 1..100 וצומת מקור s. רוצים למצוא את המרחקים מ-s לכל הצמתים בזמן O(V+E).",
+      "choices": [
+        { "text": "Dijkstra", "correct": false },
+        { "text": "Bellman-Ford", "correct": false },
+        { "text": "פיצול כל קשת במשקל w למסלול של w קשתות במשקל 1, ואז BFS", "correct": true },
+        { "text": "מיון טופולוגי ואז הרפיה לפי הסדר", "correct": false }
+      ],
+      "explanation": "בגרף החדש יש לכל היותר V + 99·E צמתים ו-100·E קשתות, כלומר O(V+E). על גרף לא-ממושקל BFS מוצא מרחקים בזמן לינארי בגודל הגרף. Dijkstra לוקח O(E + V log V) – לא לינארי. מיון טופולוגי דורש DAG."
+    },
+    {
+      "id": "algo1-sample-wa-arbitrage",
+      "course": "algo1",
+      "topic": "reductions",
+      "type": "which-algorithm",
+      "source": { "kind": "tutorial", "label": "תרגול 5" },
+      "difficulty": 2,
+      "tags": ["sample"],
+      "prompt": "נתונים n מטבעות ושערי המרה r(i,j) > 0. רוצים לבדוק אם קיים מחזור המרות שמתחיל ונגמר באותו מטבע ומגדיל את הסכום (ארביטראז׳).",
+      "choices": [
+        { "text": "משקלים w(i,j) = −log r(i,j) ואז Bellman-Ford לזיהוי מעגל שלילי", "correct": true },
+        { "text": "משקלים w(i,j) = r(i,j) ואז Dijkstra", "correct": false },
+        { "text": "BFS מכל מטבע", "correct": false },
+        { "text": "MST על גרף המטבעות", "correct": false }
+      ],
+      "explanation": "מכפלת השערים על מעגל > 1 ⇔ סכום ה-log חיובי ⇔ סכום ה-(−log) שלילי. לכן ארביטראז׳ קיים אם״ם יש מעגל שלילי, ו-Bellman-Ford מזהה זאת בסיבוב הנוסף."
+    },
+    {
+      "id": "algo1-sample-wa-even-path",
+      "course": "algo1",
+      "topic": "reductions",
+      "type": "which-algorithm",
+      "source": { "kind": "lecture", "label": "הרצאות 3–4" },
+      "difficulty": 2,
+      "tags": ["sample"],
+      "prompt": "גרף מכוון עם משקלים אי-שליליים. רוצים מסלול קל ביותר מ-s ל-t שמספר הקשתות בו זוגי.",
+      "choices": [
+        { "text": "BFS על הגרף המקורי", "correct": false },
+        { "text": "Dijkstra על הגרף המקורי", "correct": false },
+        { "text": "שכפול הגרף לשתי שכבות (זוגי / אי-זוגי), כל קשת עוברת בין השכבות, ואז Dijkstra", "correct": true },
+        { "text": "Bellman-Ford עם |V|/2 סיבובים", "correct": false }
+      ],
+      "explanation": "בגרף המשוכפל כל צומת v מופיע כ-(v,0) ו-(v,1) – זוגיות מספר הקשתות עד כה. קשת u→v הופכת ל-(u,0)→(v,1) ו-(u,1)→(v,0). מסלול מ-(s,0) ל-(t,0) מתאים בדיוק למסלול זוגי. גודל הגרף החדש 2V צמתים ו-2E קשתות."
+    },
+    {
+      "id": "algo1-sample-fs-topo",
+      "course": "algo1",
+      "topic": "topo-sort",
+      "type": "fill-step",
+      "source": { "kind": "tutorial", "label": "תרגול 1" },
+      "difficulty": 1,
+      "tags": ["sample"],
+      "prompt": "טענה: לכל DAG קיים מיון טופולוגי.",
+      "steps": [
+        "באינדוקציה על n = |V|. בסיס: n = 1 – טריוויאלי.",
+        "צעד: ב-DAG קיים מקור v (צומת בלי קשתות נכנסות) – אחרת אפשר ללכת אחורה בלי סוף ולמצוא מעגל.",
+        "הסרת v מ-DAG משאירה DAG, ולכן לפי הנחת האינדוקציה ל-G−v יש מיון טופולוגי.",
+        "נשים את v ראשון ואחריו את המיון של G−v: הקשתות היוצאות מ-v הולכות קדימה, ושאר הקשתות מסודרות לפי המיון של G−v."
+      ],
+      "blank": 2,
+      "choices": [
+        { "text": "הסרת v מ-DAG משאירה DAG, ולכן לפי הנחת האינדוקציה ל-G−v יש מיון טופולוגי.", "correct": true },
+        { "text": "G−v קשיר, ולכן לפי הנחת האינדוקציה יש לו מיון טופולוגי.", "correct": false, "explanation": "קשירות לא רלוונטית – DAG לא חייב להיות קשיר. מה שצריך הוא שהגרף נשאר חסר מעגלים." },
+        { "text": "ל-G−v יש מקור יחיד, ולכן אפשר להמשיך באותו אופן.", "correct": false, "explanation": "יכולים להיות כמה מקורות; זה גם לא מה שהאינדוקציה צריכה." },
+        { "text": "ב-G−v יש פחות קשתות, ולכן האלגוריתם מסתיים.", "correct": false, "explanation": "סיום ≠ נכונות. האינדוקציה היא על מספר הצמתים, וצריך שהנחת האינדוקציה תחול – כלומר ש-G−v הוא DAG." }
+      ],
+      "explanation": "השלב המרכזי: הסרת צומת לא יכולה ליצור מעגל, לכן G−v הוא DAG עם n−1 צמתים והנחת האינדוקציה חלה עליו."
+    },
+    {
+      "id": "algo1-sample-sm-dijkstra-const",
+      "course": "algo1",
+      "topic": "shortest-paths",
+      "type": "spot-mistake",
+      "source": { "kind": "tutorial", "label": "תרגול 5" },
+      "difficulty": 2,
+      "tags": ["sample", "trap"],
+      "prompt": "\"הוכחה\" ש-Dijkstra עובד גם עם משקלים שליליים (בלי מעגלים שליליים). איפה הטעות?",
+      "lines": [
+        "נתון גרף מכוון G עם משקלים שעשויים להיות שליליים, ללא מעגלים שליליים.",
+        "יהי c = −min w(e). נגדיר w'(e) = w(e) + c, וכך כל המשקלים אי-שליליים.",
+        "נריץ Dijkstra על G עם w' ונקבל עץ מסלולים קלים ביותר T לפי w'.",
+        "מסלול קל ביותר לפי w' הוא גם קל ביותר לפי w, כי הוספנו אותו קבוע לכל קשת.",
+        "לכן T הוא עץ מסלולים קלים ביותר לפי w."
+      ],
+      "mistakeLine": 3,
+      "explanation": "הוספת c לכל קשת מוסיפה c·(מספר הקשתות) למסלול, כך שמסלולים עם הרבה קשתות נענשים יותר. דוגמה: s→t במשקל 0, ו-s→a→b→t במשקלים −1, 0, 0 (המסלול הארוך קל יותר: −1). עם c = 1: הישיר שוקל 1, הארוך שוקל 2 – Dijkstra יבחר בישיר. (בתרגול 5: w+a יכול לשנות מסלולים קלים ביותר, a·w עם a>0 לא.)"
+    },
+    {
+      "id": "algo1-sample-fc-bf-rounds",
+      "course": "algo1",
+      "topic": "shortest-paths",
+      "type": "flashcard",
+      "source": { "kind": "lecture", "label": "הרצאות 3–4" },
+      "difficulty": 1,
+      "tags": ["sample"],
+      "front": "Bellman-Ford: מה מובטח אחרי סיבוב k?",
+      "back": "אחרי k סיבובים של הרפיית כל הקשתות, כל מסלול מ-s עם לכל היותר k קשתות \"נלקח בחשבון\": d(v) ≤ משקל כל מסלול כזה ל-v.\nלכן אם אין מעגל שלילי, אחרי |V|−1 סיבובים d = δ.\nסיבוב נוסף: אם עוד קשת ניתנת להרפיה – יש מעגל שלילי שנגיש מ-s."
+    },
+    {
+      "id": "algo1-sample-fc-red-blue",
+      "course": "algo1",
+      "topic": "mst",
+      "type": "flashcard",
+      "source": { "kind": "lecture", "label": "הרצאות 1–2" },
+      "difficulty": 1,
+      "tags": ["sample"],
+      "front": "האלגוריתם הגנרי ל-MST (כחול/אדום): מהי האינווריאנטה?",
+      "back": "קיים MST שמכיל את כל הקשתות הכחולות ואף קשת אדומה.\nמוכיחים שכל הפעלה של כלל כחול / כלל אדום שומרת עליה בטיעון החלפה – וחשוב להוכיח לכל איטרציה, לא רק לראשונה."
+    },
+    {
+      "id": "algo1-sample-fc-bipartite",
+      "course": "algo1",
+      "topic": "bfs",
+      "type": "flashcard",
+      "source": { "kind": "tutorial", "label": "תרגול 1" },
+      "difficulty": 1,
+      "tags": ["sample"],
+      "front": "איך בודקים אם גרף דו-צדדי בעזרת BFS?",
+      "back": "מריצים BFS (מכל רכיב קשירות) וצובעים כל צומת לפי זוגיות d(v).\nבעץ BFS לכל קשת uv מתקיים |d(u)−d(v)| ≤ 1, ולכן קשת בין צמתים עם אותה זוגיות היא קשת בתוך אותה שכבה – והיא סוגרת מעגל אי-זוגי.\nהגרף דו-צדדי אם״ם אין קשת כזו. זמן O(V+E)."
+    },
+    {
+      "id": "algo1-sample-fc-dijkstra-nonneg",
+      "course": "algo1",
+      "topic": "shortest-paths",
+      "type": "flashcard",
+      "source": { "kind": "lecture", "label": "הרצאות 3–4" },
+      "difficulty": 2,
+      "tags": ["sample", "trap"],
+      "front": "Dijkstra: איפה בהוכחה משתמשים בכך ש-w ≥ 0?",
+      "back": "בהוכחה שכאשר צומת u נשלף מהתור, d(u) = δ(s,u): לוקחים מסלול קל ביותר ל-u ואת הצומת הראשון y עליו שעוד לא נשלף. d(y) = δ(s,y) ≤ δ(s,u) – אי-השוויון נכון רק כי המשקלים בהמשך המסלול אי-שליליים.\nעם קשת שלילית הטיעון נשבר (וגם הוספת קבוע לכל הקשתות לא מתקנת)."
+    }
+  ]
+}
