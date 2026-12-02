@@ -112,6 +112,7 @@ h2 { font-size: 1.05rem; margin: 0 0 10px; }
 /* question */
 .meta { display: flex; justify-content: space-between; gap: 8px; color: var(--muted); font-size: 0.8rem; margin-bottom: 8px; }
 .content { white-space: pre-wrap; }
+.blank-line { height: 0.7em; }
 .prompt { font-weight: 600; margin-bottom: 12px; }
 .explanation {
   background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);

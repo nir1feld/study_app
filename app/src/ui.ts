@@ -38,9 +38,87 @@ export function setChildren(el: Element, ...children: Child[]) {
   el.replaceChildren(...children.filter((c): c is Node | string | number => c !== null && c !== undefined && c !== false).map((c) => (c instanceof Node ? c : String(c))));
 }
 
-/** A block of content text (keeps line breaks, auto-detects RTL/LTR per paragraph). */
+// ---- mixed Hebrew / English text ----------------------------------------------
+// dir="auto" picks the direction from the FIRST letter, so "BFS: מה…" became LTR.
+// Instead: a line with any Hebrew is RTL, and each English/math run inside it is
+// wrapped in <bdi dir="ltr"> so punctuation around it stays on the correct side.
+
+const HEBREW = /[֐-׿]/;
+const NON_HEBREW_RUN = /[^֐-׿]+/g;
+const EDGE_PUNCT = /[\s.,:;!?״׳"'“”\-–—→←⇒⇐]/; // belongs to the Hebrew sentence, not the run
+
+// Arrows are not mirrored by the browser in RTL text, so "א ⇒ ב" would point backwards.
+// Arrows that sit in Hebrew context are flipped to point in the reading direction.
+const MIRROR: Record<string, string> = { '→': '←', '←': '→', '⇒': '⇐', '⇐': '⇒' };
+const mirrorArrows = (s: string) => s.replace(/[→←⇒⇐]/g, (c) => MIRROR[c]);
+const HAS_LTR_CONTENT = /[A-Za-z0-9Ͱ-Ͽ]/; // Latin, digits, Greek (δ, π…)
+
+const count = (s: string, ch: string) => s.split(ch).length - 1;
+
+/**
+ * Split a non-Hebrew run at separators that belong to the Hebrew sentence
+ * (", " "; " ": " " – "), but never inside brackets — so "s→a (2), s→c (4)" becomes
+ * two items read right-to-left, while "(c(u), c(v))" stays together.
+ */
+function splitTopLevel(line: string, from: number, to: number): [number, number][] {
+  const parts: [number, number][] = [];
+  let depth = 0;
+  let start = from;
+  for (let i = from; i < to; i++) {
+    const c = line[i];
+    if ('([{'.includes(c)) depth++;
+    else if (')]}'.includes(c)) depth = Math.max(0, depth - 1);
+    else if (depth === 0) {
+      const sep = /^(, |; |: | – | — )/.exec(line.slice(i, to));
+      if (sep) { parts.push([start, i]); start = i + sep[0].length; i = start - 1; }
+    }
+  }
+  parts.push([start, to]);
+  return parts;
+}
+
+/** Shrink [start, end) until it has no Hebrew-side punctuation or stray brackets at its edges. */
+function trimRun(line: string, start: number, end: number): [number, number] {
+  for (let changed = true; changed && start < end; ) {
+    changed = false;
+    while (start < end && EDGE_PUNCT.test(line[start])) { start++; changed = true; }
+    while (end > start && EDGE_PUNCT.test(line[end - 1])) { end--; changed = true; }
+    for (const [open, close] of [['(', ')'], ['[', ']']]) {
+      let seg = line.slice(start, end);
+      if (seg.endsWith(open) || (seg.endsWith(close) && count(seg, open) < count(seg, close))) { end--; changed = true; }
+      seg = line.slice(start, end);
+      if (seg.startsWith(close) || (seg.startsWith(open) && count(seg, open) > count(seg, close))) { start++; changed = true; }
+    }
+  }
+  return [start, end];
+}
+
+/** One line of text as nodes with English/math runs isolated. */
+export function bidiInline(line: string): (Node | string)[] {
+  if (!HEBREW.test(line)) return [line];
+  const out: (Node | string)[] = [];
+  let last = 0;
+  for (const m of line.matchAll(NON_HEBREW_RUN))
+    for (const [from, to] of splitTopLevel(line, m.index!, m.index! + m[0].length)) {
+      const [start, end] = trimRun(line, from, to);
+      const seg = line.slice(start, end);
+      if (!HAS_LTR_CONTENT.test(seg)) continue;
+      out.push(mirrorArrows(line.slice(last, start)), h('bdi', { dir: 'ltr' }, seg));
+      last = end;
+    }
+  out.push(mirrorArrows(line.slice(last)));
+  return out;
+}
+
+/** Direction for one line: RTL if it contains Hebrew, otherwise LTR. */
+export const lineDir = (line: string) => (HEBREW.test(line) ? 'rtl' : 'ltr');
+
+/** A block of content text: one element per line, each with its own direction. */
 export function text(content: string, cls = 'content') {
-  return h('div', { class: cls, dir: 'auto' }, content);
+  return h('div', { class: cls },
+    ...content.split('\n').map((line) =>
+      line.trim() ? h('div', { dir: lineDir(line) }, ...bidiInline(line)) : h('div', { class: 'blank-line' })),
+  );
 }
 
 export function shuffle<T>(arr: T[]): T[] {

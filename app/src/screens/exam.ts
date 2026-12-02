@@ -3,7 +3,7 @@
 import { topicLabel } from '../labels';
 import { getStat, prioritize, record } from '../progress';
 import type { CourseInfo, ExamQuestion } from '../types';
-import { back, go, h, setChildren, text } from '../ui';
+import { back, bidiInline, go, h, setChildren, text } from '../ui';
 import { screen, topbar } from './common';
 
 // ---- draft persistence: the timer is based on a start timestamp, so it keeps
@@ -49,7 +49,7 @@ export function examListScreen(course: CourseInfo, pool: ExamQuestion[]): HTMLEl
         return h('button', { class: 'card', onclick: () => go(() => examScreen(q)) },
           h('div', { class: 'card-title' }, q.source.label),
           h('div', { class: 'muted small' }, `${topicLabel(course, q.topic)} · ${q.timeLimitMinutes} דק׳` + (st ? ` · ✓${st.correct} ✗${st.wrong}` : ' · עוד לא נוסתה')),
-          h('div', { class: 'small exam-snippet', dir: 'auto' }, q.prompt.split('\n')[0]),
+          h('div', { class: 'small exam-snippet', dir: 'rtl' }, ...bidiInline(q.prompt.split('\n')[0])),
         );
       }),
     ),

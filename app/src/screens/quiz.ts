@@ -2,7 +2,7 @@
 import { TYPE_LABELS, topicLabel } from '../labels';
 import { prioritize, record } from '../progress';
 import type { Choice, CourseInfo, QuizQuestion } from '../types';
-import { back, h, shuffle, text } from '../ui';
+import { back, bidiInline, h, lineDir, setChildren, shuffle, text } from '../ui';
 import { screen, topbar } from './common';
 
 const SESSION_SIZE = 15;
@@ -104,15 +104,15 @@ function renderQuestion(q: QuizQuestion): Rendered {
     case 'fill-step': {
       const blankEl = h('li', { class: 'blank' }, '❓ השלב החסר');
       const steps = h('ol', { class: 'steps' },
-        ...q.steps.map((s, idx) => (idx === q.blank ? blankEl : h('li', { dir: 'auto' }, s))));
+        ...q.steps.map((s, idx) => (idx === q.blank ? blankEl : h('li', { dir: lineDir(s) }, ...bidiInline(s)))));
       const list = choiceList(shuffle(q.choices), false);
       return {
         el: h('div', null, text(q.prompt, 'content prompt'), steps, h('p', { class: 'muted small' }, 'מה השלב החסר?'), list.el),
         check() {
           const ok = list.check();
           if (ok !== null) {
-            blankEl.textContent = q.steps[q.blank];
-            blankEl.setAttribute('dir', 'auto');
+            setChildren(blankEl, ...bidiInline(q.steps[q.blank]));
+            blankEl.setAttribute('dir', lineDir(q.steps[q.blank]));
             blankEl.classList.add('revealed');
           }
           return ok;
@@ -127,7 +127,7 @@ function renderQuestion(q: QuizQuestion): Rendered {
           if (locked) return;
           selected = idx;
           lines.forEach((b, j) => b.classList.toggle('selected', j === idx));
-        } }, h('span', { class: 'line-no' }, String(idx + 1)), h('span', { dir: 'auto' }, line)),
+        } }, h('span', { class: 'line-no' }, String(idx + 1)), h('span', { dir: lineDir(line) }, ...bidiInline(line))),
       );
       return {
         el: h('div', null, text(q.prompt, 'content prompt'), h('p', { class: 'muted small' }, 'הקישו על השורה השגויה'), h('div', { class: 'lines' }, ...lines)),

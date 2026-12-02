@@ -3,7 +3,7 @@ import { ALGORITHMS, findAlgo, sameMove, type Algo, type Move, type StepResult }
 import { randomGraph, type Graph } from '../lab/graph';
 import { renderGraph } from '../lab/render';
 import type { CourseInfo, LabPreset } from '../types';
-import { go, h, setChildren } from '../ui';
+import { go, h, setChildren, text } from '../ui';
 import { screen, topbar } from './common';
 
 export function labHomeScreen(course: CourseInfo): HTMLElement {
@@ -126,8 +126,8 @@ function labView(algo: Algo<any>, preset?: LabPreset): HTMLElement {
 
     setChildren(textBox, 
       feedback && mode === 'puzzle' ? h('div', { class: 'verdict ' + feedback.cls }, feedback.text) : null,
-      h('div', { dir: 'auto' }, cur().text),
-      done ? h('div', { class: 'done-text', dir: 'auto' }, '🏁 ' + algo.doneText(g, s) + (mode === 'puzzle' ? ` טעויות: ${mistakes}.` : '')) : null,
+      text(cur().text, ''),
+      done ? text('🏁 ' + algo.doneText(g, s) + (mode === 'puzzle' ? ` טעויות: ${mistakes}.` : ''), 'done-text') : null,
       mode === 'puzzle' && !done && history.length > 1 ? h('div', { class: 'muted small' }, algo.puzzle!.prompt) : null,
     );
 
