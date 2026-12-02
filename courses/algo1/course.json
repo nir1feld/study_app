@@ -1,0 +1,14 @@
+{
+  "id": "algo1",
+  "name": "אלגוריתמים 1",
+  "code": "234247",
+  "examDate": "2026-12-08",
+  "topics": [
+    { "id": "graph-basics", "label": "גרפים – בסיס" },
+    { "id": "bfs", "label": "BFS" },
+    { "id": "topo-sort", "label": "מיון טופולוגי" },
+    { "id": "mst", "label": "עץ פורש מינימלי" },
+    { "id": "shortest-paths", "label": "מסלולים קלים ביותר" },
+    { "id": "reductions", "label": "רדוקציות" }
+  ]
+}
