@@ -170,6 +170,28 @@ h2 { font-size: 1.05rem; margin: 0 0 10px; }
 
 .backup { margin-top: 36px; }
 
+/* ---- timed exam ---- */
+.clock-bar {
+  position: sticky; top: calc(56px + env(safe-area-inset-top)); z-index: 4;
+  display: flex; align-items: baseline; gap: 10px;
+  background: var(--bg); padding: 4px 0 8px;
+}
+.clock { font-size: 2rem; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--accent); direction: ltr; }
+.clock.warn { color: #f59f00; }
+.clock.over { color: var(--bad); }
+.exam-prompt { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 14px; font-weight: 500; }
+.answer {
+  width: 100%; font: inherit; color: inherit; line-height: 1.5;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px;
+}
+.exam-snippet { margin-top: 6px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+details { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 10px 14px; margin: 10px 0; }
+summary { cursor: pointer; font-weight: 600; }
+details .content { margin-top: 8px; }
+.model-section { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 14px; }
+.model-section h2 { margin-bottom: 6px; }
+.model-section .chips { margin: 6px 0 0; }
+
 /* ---- algorithm lab ---- */
 .tabs { display: flex; gap: 6px; background: var(--border); padding: 4px; border-radius: 12px; margin-bottom: 10px; }
 .tab { flex: 1; border: none; background: none; padding: 8px; border-radius: 9px; cursor: pointer; font-weight: 600; color: var(--muted); }

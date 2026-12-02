@@ -2,9 +2,10 @@
 import { loadQuestions } from '../data';
 import { SOURCE_LABELS } from '../labels';
 import { topicProgress } from '../progress';
-import type { CourseInfo, FlashcardQuestion, Question, QuizQuestion, SourceKind } from '../types';
+import type { CourseInfo, ExamQuestion, FlashcardQuestion, Question, QuizQuestion, SourceKind } from '../types';
 import { go, h } from '../ui';
 import { screen, topbar } from './common';
+import { examListScreen } from './exam';
 import { flashcardsScreen } from './flashcards';
 import { labHomeScreen } from './lab';
 import { quizScreen } from './quiz';
@@ -35,6 +36,7 @@ export function courseScreen(course: CourseInfo): HTMLElement {
     const filtered = all.filter(matches);
     const quizQs = filtered.filter((q): q is QuizQuestion => QUIZ_TYPES.has(q.type));
     const cards = filtered.filter((q): q is FlashcardQuestion => q.type === 'flashcard');
+    const exams = filtered.filter((q): q is ExamQuestion => q.type === 'exam');
 
     const toggle = <T>(set: Set<T>, v: T) => () => {
       set.has(v) ? set.delete(v) : set.add(v);
@@ -73,7 +75,8 @@ export function courseScreen(course: CourseInfo): HTMLElement {
         h('button', { class: 'btn', disabled: cards.length === 0, onclick: () => go(() => flashcardsScreen(course, cards)) },
           `כרטיסיות (${cards.length})`),
         course.lab ? h('button', { class: 'btn', onclick: () => go(() => labHomeScreen(course)) }, '🧪 מעבדת אלגוריתמים') : null,
-        h('button', { class: 'btn', disabled: true }, 'מבחן בזמן — בקרוב'),
+        h('button', { class: 'btn', disabled: exams.length === 0, onclick: () => go(() => examListScreen(course, exams)) },
+          `⏱ מבחן בזמן (${exams.length})`),
       ),
     );
   }
