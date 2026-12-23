@@ -789,6 +789,1868 @@
         }
       ],
       "multiSelect": false
+    },
+    {
+      "course": "electronic-circuits",
+      "difficulty": 1,
+      "id": "ec-con-static-dynamic",
+      "type": "concept",
+      "topic": "vtc",
+      "source": {
+        "kind": "lecture",
+        "label": "הרצאה 2"
+      },
+      "title": "מהפך, אופיין סטטי, ולוגיקה סטטית מול דינאמית",
+      "body": "המהפך (NOT) הוא \"הגרעין\" של כל תכנון ספרתי — מי שמבין אותו מבין NAND, מסכמים ומעבדים.\nהאופיין הסטטי (VTC) הוא הגרף $V_{out}(V_{in})$, כשמעלים את $V_{in}$ לאט.\nבמהפך אידאלי: המעבר קורה ב-$V_{DD}/2$, והוא חד — כלומר ההגבר $\\frac{dV_{out}}{dV_{in}}$ אינסופי במעבר ו-0 באזורים השטוחים.\nלוגיקה סטטית: לכל צומת יש תמיד מסלול התנגדותי ל-$V_{DD}$ או לאדמה, ולא צריך שעון.\nלוגיקה דינאמית: הערך שמור כמטען על קבל, וצריך שעון שמסונכרן עם המידע.",
+      "intuition": "למה צריך הגבר גבוה במעבר? כי הוא מה ש\"מנקה\" רעש: מתח כניסה קצת מלוכלך ליד 0 או ליד $V_{DD}$ נופל באזור השטוח, והיציאה חוזרת לרמה נקייה. שרשרת מהפכים משחזרת את האות בכל דרגה (רגנרציה).\nשולי הרעש (סעיף 6 בדף הנוסחאות): $NR_H=V_{OH}-V_M$, $NR_L=V_M-V_{OL}$ — כמה רעש אפשר \"להעמיס\" על 1 או על 0 לפני שהוא נקרא לא נכון.",
+      "example": "במהפך CMOS הטרנזיסטורים מחליפים תפקידים: בכניסה נמוכה ה-NMOS בקטעון וה-PMOS מושך ל-$V_{DD}$, ולכן $V_{OH}=V_{DD}$; בכניסה גבוהה ההפך, ו-$V_{OL}=0$. בנקודת המעבר $V_M$ מתקיים $V_{in}=V_{out}$.",
+      "links": [
+        {
+          "title": "Wikipedia – Inverter (logic gate)",
+          "url": "https://en.wikipedia.org/wiki/Inverter_(logic_gate)"
+        },
+        {
+          "title": "Wikipedia – CMOS",
+          "url": "https://en.wikipedia.org/wiki/CMOS"
+        }
+      ]
+    },
+    {
+      "course": "electronic-circuits",
+      "difficulty": 1,
+      "id": "ec-con-delay",
+      "type": "concept",
+      "topic": "delay-power",
+      "source": {
+        "kind": "lecture",
+        "label": "הרצאה 4"
+      },
+      "title": "השהיה: למה שער לוקח זמן, ואיך מעריכים כמה",
+      "body": "כל השהיה במעגל ספרתי נקבעת ע\"י קבל עומס ($C$) והתנגדות שהוא \"רואה\" בטעינה/פריקה.\nכשהכניסה מתחלפת, השער טוען או פורק את קבל היציאה דרך טרנזיסטור דולק, ולכן היציאה נראית כמו טעינת קבל: $V_c(t)=(V_0-V_\\infty)e^{-t/\\tau}+V_\\infty$ (סעיף 5).\nהערכה מהירה (סעיף 7): $\\Delta t=\\frac{C\\cdot\\Delta V_C}{I_{avg}}$ — מחליפים את הטרנזיסטור בזרם ממוצע.\nהמטרה בתכנון: מהירות מקסימלית עם שטח והספק מינימליים — מאתרים את המסלול הקריטי (הארוך ביותר) ומקצרים אותו בבחירת גדלים.",
+      "intuition": "תחשבו על קבל כדלי ועל הטרנזיסטור כברז: זמן = כמות מים / קצב זרימה. טרנזיסטור רחב יותר ($W$ גדול) = ברז רחב = מהר יותר — אבל הוא גם מגדיל את הקבל שהשער הקודם צריך לטעון. זה בדיוק הטרייד-אוף שמאמץ לוגי פותר.",
+      "example": "$C=10\\,fF$, $\\Delta V_C=0.5\\,V$ (עד חצי $V_{DD}=1\\,V$), $I_{avg}=50\\,\\mu A$:\n$\\Delta t=\\frac{10f\\cdot0.5}{50\\mu}=100\\,ps$.",
+      "links": [
+        {
+          "title": "Wikipedia – Propagation delay",
+          "url": "https://en.wikipedia.org/wiki/Propagation_delay"
+        }
+      ]
+    },
+    {
+      "course": "electronic-circuits",
+      "difficulty": 1,
+      "id": "ec-con-power",
+      "type": "concept",
+      "topic": "delay-power",
+      "source": {
+        "kind": "summary",
+        "label": "דף נוסחאות סעיף 8"
+      },
+      "title": "הספק דינאמי — לאן הולכת הסוללה",
+      "body": "$$P_{dyn}=\\alpha\\cdot f_{CLK}\\cdot C\\cdot\\Delta V_C\\cdot V_{DD}$$\n$\\alpha$ — מקדם הפעילות (באיזה חלק מהמחזורים הצומת באמת מתחלף), $f_{CLK}$ — תדר השעון, $C$ — הקבל שנטען, $\\Delta V_C$ — נדנוד המתח, $V_{DD}$ — המתח שממנו נלקחת האנרגיה.\nכשהנדנוד מלא ($\\Delta V_C=V_{DD}$): $P\\propto V_{DD}^2$.",
+      "intuition": "בכל פעם שצומת עולה ל-1, לוקחים מהספק מטען $C\\Delta V_C$ במתח $V_{DD}$ — וזה נזרק לחום כשהצומת יורד. לכן: פחות מעברים, קבלים קטנים, ומעל הכל מתח נמוך. זו הסיבה שטלפונים מורידים מתח ותדר כשהם לא עמוסים.",
+      "example": "$\\alpha=0.1$, $f=1\\,GHz$, $C=1\\,nF$ (סה\"כ בשבב), $V_{DD}=1\\,V$ בנדנוד מלא: $P=0.1\\cdot10^9\\cdot10^{-9}\\cdot1\\cdot1=0.1\\,W$.",
+      "links": [
+        {
+          "title": "Wikipedia – CMOS",
+          "url": "https://en.wikipedia.org/wiki/CMOS"
+        }
+      ]
+    },
+    {
+      "course": "electronic-circuits",
+      "difficulty": 1,
+      "id": "ec-con-logical-effort",
+      "type": "concept",
+      "topic": "logical-effort",
+      "source": {
+        "kind": "summary",
+        "label": "דף נוסחאות סעיף 9"
+      },
+      "title": "מאמץ לוגי — איך בוחרים גדלים לשרשרת שערים",
+      "body": "השהיית דרגה: $d=f+p=gh+p$.\n• $g$ (מאמץ לוגי): כמה השער \"גרוע\" ממהפך בלהניע זרם לאותו קבל כניסה, $g=\\frac{R_iC_i}{R_{inv}C_{inv}}$. למהפך $g=1$.\n• $h$ (מאמץ חשמלי): $\\frac{C_{out}}{C_{in}}$ — כמה גדול העומס ביחס לכניסה.\n• $p$: השהיה פרזיטית (קבועה, לא תלויה בעומס).\nבמסלול: $F=GH=\\prod f_i$, וההשהיה $D_F=\\sum f_i$ מינימלית כשכל הדרגות עושות אותו מאמץ: $\\hat f=F^{1/N}$.",
+      "intuition": "זה כמו להעביר משא כבד במדרגות של אנשים: אם אדם אחד סוחב הכל — לאט. אם כל אחד מגדיל את ה\"כוח\" באותו יחס — הכי מהר. לכן בשרשרת מהפכים מגדילים כל מהפך פי קבוע בערך.",
+      "example": "מסלול של 3 דרגות עם $F=64$: $\\hat f=\\sqrt[3]{64}=4$, $D_F=3\\cdot4=12$. אם היינו מנסים 2 דרגות: $\\hat f=8$, $D_F=16$ — יותר איטי.",
+      "links": [
+        {
+          "title": "Wikipedia – Logical effort",
+          "url": "https://en.wikipedia.org/wiki/Logical_effort"
+        }
+      ]
+    },
+    {
+      "course": "electronic-circuits",
+      "difficulty": 1,
+      "id": "ec-con-multistage",
+      "type": "concept",
+      "topic": "amp-stages",
+      "source": {
+        "kind": "lecture",
+        "label": "הרצאה 6"
+      },
+      "title": "מגברים רב-דרגתיים, חוצצים וקסקוד",
+      "body": "למה כמה דרגות? כדי להגיע להגבר הנדרש, לשמור עליו בין דרגות (התנגדויות כניסה/יציאה מתאימות), ולשפר פרמטרים.\nבעיה: CS עם עומס $R_L$ נמוך מאבד את ההגבר — ההגבר נהיה בערך $-g_mR_L$.\nפתרון: חוצץ מתח (CD, עוקב מקור) בין ה-CS לעומס: $R_{in}=\\infty$, $R_{out}$ נמוך ($\\approx1/g_m$), הגבר $\\approx1$.\nחוצץ זרם: CG — כל הזרם שנכנס למקור יוצא בשפך, וההתנגדות שם גבוהה.\nמכל דרגה בונים שתי-פורט חד-כיווני ($A'_v$, $R_{in}$, $R_{out}$), וההגבר הכולל הוא מכפלת ההגברים כולל מחלקי המתח בין הדרגות.\nקסקוד = CS ואחריו CG — אבן בניין בפני עצמה.",
+      "intuition": "כדי לא לאבד מתח בחיבור בין דרגות רוצים $R_{out}$ של הדרגה הקודמת קטן בהרבה מ-$R_{in}$ של הבאה (מחלק מתח שכמעט כולו נופל על הכניסה). החוצץ הוא \"מתאם\" בין דרגה שמגבירה טוב לבין עומס שקשה להניע.",
+      "example": "$A'_{v1}=-20$, $R_{out1}=10\\,k\\Omega$, הדרגה הבאה עם $R_{in2}=90\\,k\\Omega$ ו-$A'_{v2}=-5$: ההגבר הכולל $(-20)\\cdot\\frac{90}{90+10}\\cdot(-5)=90$, לא $100$.",
+      "links": [
+        {
+          "title": "Wikipedia – Cascode",
+          "url": "https://en.wikipedia.org/wiki/Cascode"
+        },
+        {
+          "title": "Wikipedia – Buffer amplifier",
+          "url": "https://en.wikipedia.org/wiki/Buffer_amplifier"
+        }
+      ]
+    },
+    {
+      "course": "electronic-circuits",
+      "difficulty": 1,
+      "id": "ec-con-mirror",
+      "type": "concept",
+      "topic": "biasing-mirrors",
+      "source": {
+        "kind": "lecture",
+        "label": "הרצאה 6"
+      },
+      "title": "ראי זרם — מעתיקים זרם אחד יציב לכל השבב",
+      "body": "מקור זרם מטרנזיסטור בודד (ברוויה) תלוי ב-$V_{DD}$, בנגדים, ב-$\\mu_n$, $V_T$ ובטמפרטורה. לכן מייצרים זרם ייחוס יציב אחד $I_{REF}$ ומעתיקים אותו.\nהמעתיק: טרנזיסטור בחיבור דיודה (שער מחובר לשפך) — הוא תמיד ברוויה או בקטעון, והזרם שעובר בו כופה את ה-$V_{GS}$ שלו.\nראי זרם: ה-$V_{GS}$ הזה מחובר גם לשער של טרנזיסטור שני. כש-$\\lambda=0$ ושני הטרנזיסטורים באותו $L$:\n$$I_{out}=\\frac{W_1}{W_2}I_{REF}$$\nהתנגדות היציאה של הראי: $r_{o1}$. בגלל אפנון אורך התעלה, היחס תלוי ב-$V_{DS}$ — וראי קסקוד מגדיל מאוד את $R_{out}$ ופותר את זה, במחיר מעגל מסובך יותר.",
+      "intuition": "הדיודה \"מודדת\" את הזרם והופכת אותו למתח; הטרנזיסטור השני \"מנגן\" את אותו מתח בחזרה לזרם. אותו $V_{GS}$ ⇒ אותו זרם לכל יחידת רוחב. רוצים פי 3 זרם? טרנזיסטור פי 3 רחב.",
+      "example": "$I_{REF}=20\\,\\mu A$, $W_1/W_2=5$: $I_{out}=100\\,\\mu A$. אם $\\lambda=0.05\\,V^{-1}$ ו-$I_{out}=100\\,\\mu A$, אז $R_{out}=r_{o1}=\\frac1{0.05\\cdot100\\mu}=200\\,k\\Omega$.",
+      "links": [
+        {
+          "title": "Wikipedia – Current mirror",
+          "url": "https://en.wikipedia.org/wiki/Current_mirror"
+        }
+      ]
+    },
+    {
+      "course": "electronic-circuits",
+      "difficulty": 1,
+      "id": "ec-con-diff",
+      "type": "concept",
+      "topic": "diff-amp",
+      "source": {
+        "kind": "lecture",
+        "label": "הרצאה 7"
+      },
+      "title": "מגבר דיפרנציאלי — למה מגבירים הפרש",
+      "body": "אות דיפרנציאלי נמדד בין שני צמתים שזזים בכיוונים הפוכים סביב מתח קבוע.\nכל אות מפורק לחלק דיפרנציאלי ולחלק משותף (סעיף 12):\n$$v_{in,d}=v_{in1}-v_{in2},\\qquad v_{in,cm}=\\frac{v_{in1}+v_{in2}}2$$\n$A_d$ — הגבר להפרש (רוצים גדול), $A_{cm}$ — הגבר לחלק המשותף (רוצים קטן), $CMRR=20\\log_{10}\\left|\\frac{A_d}{A_{cm}}\\right|$.\nהזוג הדיפרנציאלי: שני טרנזיסטורים שהמקורות שלהם מחוברים למקור זרם $I_0$. כש-$v_{in1}=v_{in2}$ כל צד מקבל $I_0/2$; כשההפרש גדל, הזרם \"עובר\" לצד אחד, ו-$v_{out1}-v_{out2}$ נע בין $R_DI_0$ ל-$-R_DI_0$.",
+      "intuition": "על שבב, קו שעון שעובר ליד קו אנלוגי \"מזהם\" אותו דרך קבלים פרזיטיים. אם יש שני קווים צמודים עם אותות הפוכים, הרעש נכנס לשניהם באותה צורה — וכשמחסרים, הוא נעלם. מקור הזרם $I_0$ קובע את סכום הזרמים, ולכן שינוי משותף בכניסות לא מזיז את נקודת העבודה.",
+      "example": "$v_{in1}=1.01\\,V$, $v_{in2}=0.99\\,V$: $v_{in,d}=20\\,mV$, $v_{in,cm}=1\\,V$. עם $A_d=50$ ו-$A_{cm}=0.05$: יציאה $\\approx1\\,V$ מההפרש ו-$50\\,mV$ מהמשותף; $CMRR=60\\,dB$.",
+      "links": [
+        {
+          "title": "Wikipedia – Differential amplifier",
+          "url": "https://en.wikipedia.org/wiki/Differential_amplifier"
+        },
+        {
+          "title": "Wikipedia – Common-mode rejection ratio",
+          "url": "https://en.wikipedia.org/wiki/Common-mode_rejection_ratio"
+        }
+      ]
+    },
+    {
+      "course": "electronic-circuits",
+      "difficulty": 1,
+      "id": "ec-con-bode",
+      "type": "concept",
+      "topic": "freq-response",
+      "source": {
+        "kind": "lecture",
+        "label": "הרצאה 8"
+      },
+      "title": "תגובת תדר: קטבים, בודה, ומי מגביל בתדר נמוך וגבוה",
+      "body": "פונקציית התמסורת: $H(s)$ = מנה של אפסים וקטבים. ציור בודה = קירוב אסימפטוטי של עוצמה (dB) ופאזה.\nקוטב פשוט: מעל $\\omega_p$ העוצמה יורדת ב-$20\\,dB$ לעשור; בתדר הקוטב מאבדים חצי הספק ($-3\\,dB$); הפאזה מסתובבת $-90^\\circ$, מעשור לפני הקוטב עד עשור אחריו.\nב-CS עם קבלי צימוד ($C_1,C_2$, גדולים) וקבלים פרזיטיים ($C_{gs},C_{gd}$, קטנים):\n• $\\omega=0$: כל הקבלים נתק ⇒ $A_v\\to0$.\n• תדרי ביניים: קבלי הצימוד קצר, הפרזיטיים נתק ⇒ $A_v=A_{v,CS}$.\n• תדר גבוה: הפרזיטיים קצר ⇒ $A_v\\to0$.\nבגלל שהם בסדרי גודל שונים, מנתחים כל קבוצה בנפרד. לתדר הגבוה: מילר (סעיף 13) ו-ZVTC: $BW=\\frac1{\\sum R_{th,i}C_i}$ (סעיף 14).",
+      "intuition": "קבל הוא \"נתק בתדר נמוך, קצר בתדר גבוה\". קבלי צימוד חוסמים DC — אז הם מגבילים מלמטה; קבלים פרזיטיים מקצרים אות מהיר לאדמה — אז הם מגבילים מלמעלה. בין שניהם: \"פס האמצע\" שבו כל הניתוח לאות קטן שלמדנו תקף.\ndB הופך מכפלות לסכומים: הגברי הספק 12 ו-16 הם $10.8\\,dB+12\\,dB=22.8\\,dB$ (=192).",
+      "example": "ZVTC: שני קבלים, $C_{gs}=1\\,pF$ רואה $R_{th}=10\\,k\\Omega$, ו-$C_{gd}$ (אחרי מילר) $=5\\,pF$ רואה $2\\,k\\Omega$: $\\sum RC=10n+10n=20\\,ns$ ⇒ $BW=50\\,Mrad/s\\approx8\\,MHz$.",
+      "links": [
+        {
+          "title": "Wikipedia – Bode plot",
+          "url": "https://en.wikipedia.org/wiki/Bode_plot"
+        }
+      ]
+    },
+    {
+      "course": "electronic-circuits",
+      "difficulty": 1,
+      "id": "ec-con-feedback",
+      "type": "concept",
+      "topic": "feedback",
+      "source": {
+        "kind": "lecture",
+        "label": "הרצאה 9"
+      },
+      "title": "משוב שלילי — לקנות דיוק במחיר הגבר",
+      "body": "משוב דוגם את היציאה ומתקן את הכניסה: $A_f=\\frac{A}{1+AB}$, ו-$AB$ הוא \"הגבר החוג\".\nכש-$A$ גדול: $A_f\\approx\\frac1B$ — ההגבר תלוי רק ברשת המשוב (יחס נגדים/קבלים), לא בטרנזיסטורים.\nמה מקבלים (הכל בפקטור $1+AB$):\n• יציבות להשתנויות ב-$A$ (תהליך ייצור, טמפרטורה).\n• ליניאריות טובה יותר.\n• רוחב סרט גדול יותר: ההגבר יורד פי $1+A_0B$, רוחב הסרט עולה פי $1+A_0B$, ומכפלת הגבר×רוחב סרט (GBP) קבועה.\n• $R_{in}$ ו-$R_{out}$ מתקרבים לאידאל.\nארבעה חיבורים: דגימת מתח = מקבילית ביציאה, דגימת זרם = טורית; תיקון מתח = טורי בכניסה, תיקון זרם = מקבילי.\nSIPO = מגבר מתח, PISO = מגבר זרם, PIPO = טרנס-אימפדנס, SISO = טרנס-אדמיטנס.",
+      "intuition": "הרולד בלאק צייר את הרעיון על עיתון במעבורת לעבודה (1927): קח מגבר \"פראי\" עם הגבר עצום ולא מדויק, ותן לו לתקן את עצמו לפי יחס נגדים מדויק. מוותרים על הגבר שיש בשפע, ומקבלים דיוק.",
+      "example": "$B=0.5$: עם $A=100$ ⇒ $A_f=\\frac{100}{51}=1.960$; עם $A=1000$ ⇒ $A_f=\\frac{1000}{501}=1.996$. שינוי פי 10 ב-$A$ שינה את $A_f$ בפחות מ-2%.",
+      "links": [
+        {
+          "title": "Wikipedia – Negative-feedback amplifier",
+          "url": "https://en.wikipedia.org/wiki/Negative-feedback_amplifier"
+        },
+        {
+          "title": "Wikipedia – Gain–bandwidth product",
+          "url": "https://en.wikipedia.org/wiki/Gain%E2%80%93bandwidth_product"
+        }
+      ]
+    },
+    {
+      "course": "electronic-circuits",
+      "difficulty": 1,
+      "id": "ec-con-stability",
+      "type": "concept",
+      "topic": "feedback",
+      "source": {
+        "kind": "lecture",
+        "label": "הרצאה 10"
+      },
+      "title": "יציבות: מתי משוב שלילי הופך למתנד",
+      "body": "כל מערכת משוב עלולה להיות לא יציבה. בהנחה ש-$B$ קבוע ו-$A$ עצמו יציב, משתמשים בקריטריון בודה על הגבר החוג $AB$.\nאם בתדר כלשהו הפאזה של $AB$ מגיעה ל-$-180^\\circ$, המשוב \"מתהפך\" ומתווסף לכניסה. אם בנוסף $|AB|\\ge1$ — המעגל מגביר את הרעש של עצמו ומתנדנד.\nתנאי ברקהאוזן לתנודה בתדר $\\omega_1$: $|AB(\\omega_1)|=1$ ופאזה כוללת של $360^\\circ$ סביב החוג.\nמדדי יציבות (סעיף 15): $PM=\\angle AB(\\omega_0)\\big|_{|AB|=1}-(-180^\\circ)$, $GM=\\frac{1}{|AB|}\\big|_{\\angle AB=-180^\\circ}$. רוצים $PM,GM>0$ עם מרווח — בגלל השתנויות ייצור, טמפרטורה ו-layout.\nחישוב $AB$ בפועל: שיטת RR — מנתקים את החוג, מזריקים $V_t$ ומודדים מה חוזר: $AB=-\\frac{V_{return}}{V_t}$.",
+      "intuition": "כמו מיקרופון ליד רמקול: הצליל חוזר, מוגבר, ובתדר שבו הוא חוזר \"בפאזה\" ובעוצמה מספיקה — שריקה. Phase Margin אומר כמה רחוק אנחנו מהשריקה.",
+      "example": "אם בתדר שבו $|AB|=1$ הפאזה היא $-120^\\circ$: $PM=-120-(-180)=60^\\circ$ — יציב עם מרווח טוב. אם הפאזה שם $-170^\\circ$: $PM=10^\\circ$ — יציב \"על הקצה\".",
+      "links": [
+        {
+          "title": "Wikipedia – Phase margin",
+          "url": "https://en.wikipedia.org/wiki/Phase_margin"
+        },
+        {
+          "title": "Wikipedia – Barkhausen stability criterion",
+          "url": "https://en.wikipedia.org/wiki/Barkhausen_stability_criterion"
+        }
+      ]
+    },
+    {
+      "course": "electronic-circuits",
+      "difficulty": 1,
+      "id": "ec-con-bistable",
+      "type": "concept",
+      "topic": "regenerative",
+      "source": {
+        "kind": "lecture",
+        "label": "הרצאה 10"
+      },
+      "title": "משוב חיובי וזיכרון: מהפכים מצולבים, Latch ו-SR",
+      "body": "משוב חיובי = רגנרציה, הבסיס ללוגיקה עקיבה (זיכרון). המעגל הבסיסי: שני מהפכים מצולבים.\nיש לו 3 נקודות עבודה: שתיים יציבות (A, B — ההגבר שם קטן מ-1) ואחת מטא-יציבה (C — הגבר גבוה, כל הפרעה קטנה מתגברת עד שמגיעים ל-A או B).\nהחלפת מצב: פולס טריגר שמביא את הכניסה מעבר ל-$V_M$, ברוחב קצת יותר מ-$2t_p$ (השהיית הסיבוב בחוג).\nLatch שקוף כשהשעון פעיל (רגיש לרמה); Flip-flop דוגם רק בקצה השעון.\nSR latch משני NOR: $S=1$ ⇒ $Q=1$ (set); $R=1$ ⇒ $Q=0$ (reset); $S=R=0$ ⇒ שומר; $S=R=1$ — אסור.",
+      "intuition": "כדור בעמק בין שתי גבעות... הפוך: כדור על גבעה בין שני עמקים. בעמקים (A, B) הוא נשאר. על פסגת הגבעה (C) כל נשיפה מגלגלת אותו לאחד הצדדים — זו המטא-יציבות.",
+      "example": "אם $t_p=20\\,ps$ לכל מהפך, פולס טריגר צריך להיות קצת יותר מ-$40\\,ps$. קצר מזה — המעגל עלול לחזור למצב הקודם.",
+      "links": [
+        {
+          "title": "Wikipedia – Flip-flop (electronics)",
+          "url": "https://en.wikipedia.org/wiki/Flip-flop_(electronics)"
+        },
+        {
+          "title": "Wikipedia – Metastability (electronics)",
+          "url": "https://en.wikipedia.org/wiki/Metastability_(electronics)"
+        }
+      ]
+    },
+    {
+      "course": "electronic-circuits",
+      "difficulty": 1,
+      "id": "ec-con-charge",
+      "type": "concept",
+      "topic": "switched-cap",
+      "source": {
+        "kind": "lecture",
+        "label": "הרצאה 11"
+      },
+      "title": "מטען על קבלים: חלוקת מטען, clock feedthrough, ונגד מקבל ממותג",
+      "body": "חוק שימור המטען (סעיף 16): במערכת סגורה $\\sum_iQ_{t_1,i}=\\sum_iQ_{t_2,i}$, עם $Q=CV$.\nחלוקת מטען: מחברים קבל $C_1$ ב-$V_1$ לקבל $C_2$ ב-$V_2$ דרך מתג ⇒ $V=\\frac{C_1V_1+C_2V_2}{C_1+C_2}$. בלוגיקה דינאמית זה יכול להוריד צומת שהיה אמור להיות 1.\nClock feedthrough: כשהשעון בשער המתג יורד, הקבל הפרזיטי שער-מקור מחלק את המטען מחדש, והיציאה \"קופצת\" מעט.\nנגד מקבל ממותג: קבל שמועבר בין $v_1$ ל-$v_2$ בתדר $f$ מעביר בכל מחזור $C(v_1-v_2)$ ⇒ זרם ממוצע $fC(v_1-v_2)$ ⇒ $R=\\frac1{fC}$.",
+      "intuition": "שני דליים מחוברים בצינור: המים מתחלקים עד שהגובה שווה, והכמות הכוללת לא משתנה — זו חלוקת מטען.\nנגד מקבל ממותג: כפית שמעבירה מים מדלי לדלי — מהר יותר (תדר גבוה) או כפית גדולה (C גדול) = יותר זרם = נגד קטן. ובשבב קל לייצר יחס קבלים מדויק, וקשה לייצר נגד מדויק.",
+      "example": "מסנן מעביר-נמוכים של 100 Hz: ב-RC צריך $R=16\\,M\\Omega$, $C=100\\,pF$. ב-SC: $f=10\\,kHz$, $C_1=6.25\\,pF$ ⇒ $R=\\frac1{10k\\cdot6.25p}=16\\,M\\Omega$, עם אותו $C_2=100\\,pF$.",
+      "links": [
+        {
+          "title": "Wikipedia – Switched capacitor",
+          "url": "https://en.wikipedia.org/wiki/Switched_capacitor"
+        }
+      ]
+    },
+    {
+      "course": "electronic-circuits",
+      "difficulty": 1,
+      "id": "ec-con-sc-filters",
+      "type": "concept",
+      "topic": "switched-cap",
+      "source": {
+        "kind": "lecture",
+        "label": "הרצאה 12"
+      },
+      "title": "מסננים בקבלים ממותגים ו-ADC",
+      "body": "למה SC? פונקציית התמסורת נקבעת ע\"י יחס קבלים (מדויק בשבב), תדר הפינה מכוונן ע\"י תדר השעון, ואפשר קבועי זמן ארוכים בלי רכיבים ענקיים.\nמפעילים שתי קבוצות מתגים $\\phi_1,\\phi_2$: אותו תדר, לא חופפות, ותדר המיתוג גבוה בהרבה מתדר האות.\nהאותות נדגמים — זו מערכת דגימה, ולכן ADC ו-DAC קרובים לנושא.\nרעש קוונטיזציה (סעיף 18): $v_{qn}=\\frac{V_{LSB}}{\\sqrt{12}}$, ו-$SNR=6.02N+1.76\\,[dB]$ — כל ביט נוסף ≈ 6 dB.",
+      "intuition": "למה $\\sqrt{12}$? שגיאת העיגול מפוזרת אחיד בין $-\\frac{V_{LSB}}2$ ל-$\\frac{V_{LSB}}2$, והסטיית תקן של התפלגות אחידה ברוחב $\\Delta$ היא $\\Delta/\\sqrt{12}$.",
+      "example": "ADC של 12 ביט, טווח $1\\,V$: $V_{LSB}=\\frac1{4096}\\approx244\\,\\mu V$, $v_{qn}\\approx70\\,\\mu V$, $SNR\\approx74\\,dB$.",
+      "links": [
+        {
+          "title": "Wikipedia – Quantization (signal processing)",
+          "url": "https://en.wikipedia.org/wiki/Quantization_(signal_processing)"
+        },
+        {
+          "title": "Wikipedia – Switched capacitor",
+          "url": "https://en.wikipedia.org/wiki/Switched_capacitor"
+        }
+      ]
+    },
+    {
+      "course": "electronic-circuits",
+      "difficulty": 1,
+      "id": "ec-con-noise",
+      "type": "concept",
+      "topic": "noise",
+      "source": {
+        "kind": "summary",
+        "label": "דף נוסחאות סעיף 17"
+      },
+      "title": "רעש: צפיפות ספקטרלית, רעש תרמי ותמסורת",
+      "body": "רעש מתואר בצפיפות הספק ספקטרלית $S_x(f)$; ההספק הכולל הוא האינטגרל: $\\int_0^\\infty S_x(f)df=\\overline{x^2}$.\nרעש תרמי בנגד: $S_v=4kTR$ (מקור מתח בטור) או $S_i=\\frac{4kT}R$ (מקור זרם במקביל).\nבטרנזיסטור (סעיף 17): $S_v=\\frac{4kT}{g_m}$, $S_i=4kTg_m$.\nרעש עובר דרך מערכת לפי ריבוע ההגבר: $S_{out}(f)=S_x(f)\\cdot|H(f)|^2$.\n$SNR=\\frac{\\overline{v^2_{in,signal}}}{\\overline{v^2_{in,noise}}}$.",
+      "intuition": "אלקטרונים בטמפרטורה > 0 \"רועדים\" באקראי, וזה יוצר מתח קטן על כל נגד — גם בלי שום מקור. רעש לבן = אותה צפיפות בכל התדרים, ולכן מסנן צר יותר = פחות רעש כולל.\nלמה $|H|^2$ ולא $|H|$? כי עובדים בהספק (ריבוע מתח), וריבוע של מכפלה הוא מכפלת הריבועים.",
+      "example": "נגד $1\\,k\\Omega$ בטמפ' החדר ($4kT\\approx1.66\\cdot10^{-20}$): $S_v\\approx1.66\\cdot10^{-17}\\,V^2/Hz$. ברוחב סרט $1\\,MHz$: $\\overline{v^2}\\approx1.66\\cdot10^{-11}$ ⇒ $v_{rms}\\approx4\\,\\mu V$.",
+      "links": [
+        {
+          "title": "Wikipedia – Johnson–Nyquist noise",
+          "url": "https://en.wikipedia.org/wiki/Johnson%E2%80%93Nyquist_noise"
+        }
+      ]
+    },
+    {
+      "course": "electronic-circuits",
+      "difficulty": 1,
+      "id": "ec-fc-static-vs-dynamic",
+      "type": "flashcard",
+      "topic": "vtc",
+      "source": {
+        "kind": "lecture",
+        "label": "הרצאה 2"
+      },
+      "front": "לוגיקה סטטית מול לוגיקה דינאמית",
+      "back": "סטטית: לכל צומת מסלול התנגדותי ל-VDD או לאדמה, בלי שעון.\nדינאמית: הערך שמור כמטען על קבל, צריך שעון מסונכרן ורענון (זליגה). פחות טרנזיסטורים ומהירה יותר, אבל רגישה לרעש ולא משחזרת את עצמה."
+    },
+    {
+      "course": "electronic-circuits",
+      "difficulty": 1,
+      "id": "ec-fc-ideal-inv",
+      "type": "flashcard",
+      "topic": "vtc",
+      "source": {
+        "kind": "lecture",
+        "label": "הרצאה 2"
+      },
+      "front": "מהפך אידאלי — שתי תכונות",
+      "back": "1. המעבר ב-$V_{DD}/2$.\n2. המעבר חד: ההגבר $\\frac{dV_{out}}{dV_{in}}$ אינסופי במעבר ו-0 באזורים השטוחים.\nההגבר הגבוה הוא מה שמשחזר רמות לוגיות למרות רעש."
+    },
+    {
+      "course": "electronic-circuits",
+      "difficulty": 1,
+      "id": "ec-fc-rc-step",
+      "type": "flashcard",
+      "topic": "delay-power",
+      "source": {
+        "kind": "summary",
+        "label": "דף נוסחאות סעיף 5"
+      },
+      "front": "טעינת קבל — הפתרון של משוואת RC",
+      "back": "$V_c(t)=(V_0-V_\\infty)e^{-t/\\tau}+V_\\infty$\n$t=\\tau\\ln\\frac{V_0-V_\\infty}{V_c(t)-V_\\infty}$"
+    },
+    {
+      "course": "electronic-circuits",
+      "difficulty": 1,
+      "id": "ec-fc-ratioed",
+      "type": "flashcard",
+      "topic": "cmos-gates",
+      "source": {
+        "kind": "lecture",
+        "label": "הרצאה 11"
+      },
+      "front": "לוגיקה יחסית (ratioed) מול CMOS משלים",
+      "back": "יחסית: רשת NMOS שמממשת את הפונקציה + רכיב עומס יחיד למעלה. N+1 טרנזיסטורים במקום 2N, אבל הספק סטטי גבוה ו-VOL גבוה, וצריך לשמור על יחס גדלים כדי שזה יעבוד."
+    },
+    {
+      "course": "electronic-circuits",
+      "difficulty": 1,
+      "id": "ec-fc-mirror",
+      "type": "flashcard",
+      "topic": "biasing-mirrors",
+      "source": {
+        "kind": "lecture",
+        "label": "הרצאה 6"
+      },
+      "front": "ראי זרם: $I_{out}$ ו-$R_{out}$",
+      "back": "$I_{out}=\\frac{W_1}{W_2}I_{REF}$ (אותו $L$, $\\lambda=0$, שניהם ברוויה).\n$R_{out}=r_{o1}$. ראי קסקוד מגדיל את $R_{out}$ ומבטל את תלות היחס ב-$V_{DS}$."
+    },
+    {
+      "course": "electronic-circuits",
+      "difficulty": 2,
+      "id": "ec-fc-diode",
+      "type": "flashcard",
+      "topic": "biasing-mirrors",
+      "source": {
+        "kind": "lecture",
+        "label": "הרצאה 6"
+      },
+      "front": "טרנזיסטור בחיבור דיודה",
+      "back": "שער מחובר לשפך ⇒ $V_{DS}=V_{GS}\\ge V_{GS}-V_T$ ⇒ תמיד ברוויה (או בקטעון).\nהזרם שנכפה עליו קובע את $V_{GS}$ — לכן הוא \"מעגל ההעתקה\" בראי זרם.\nבסכמת אות קטן הוא מתנהג כמו נגד $\\approx\\frac1{g_m}$ (מקור הזרם $g_mv_{gs}$ מחובר על המתח שלו עצמו)."
+    },
+    {
+      "course": "electronic-circuits",
+      "difficulty": 1,
+      "id": "ec-fc-current-source-limits",
+      "type": "flashcard",
+      "topic": "biasing-mirrors",
+      "source": {
+        "kind": "lecture",
+        "label": "הרצאה 6"
+      },
+      "front": "למה לא מספיק טרנזיסטור בודד כמקור זרם?",
+      "back": "הזרם תלוי ביציבות $V_{DD}$, בגדלי הנגדים, בפרמטרים פיזיקליים ($\\mu_n$, $V_T$) ובטמפרטורה, וקשה לייצר כמה מקורות בלתי תלויים. הפתרון: $I_{REF}$ יציב אחד + ראי זרם."
+    },
+    {
+      "course": "electronic-circuits",
+      "difficulty": 1,
+      "id": "ec-fc-why-ideal-cs-load",
+      "type": "flashcard",
+      "topic": "biasing-mirrors",
+      "source": {
+        "kind": "lecture",
+        "label": "הרצאה 6"
+      },
+      "front": "למה רוצים מקור זרם אידאלי במקום נגד בדרגות?",
+      "back": "• ב-CS: עומס מקור זרם מגדיל מאוד את ההגבר (מגיעים ל-$g_mr_o$).\n• ב-CD: נותן חוצץ מתח אידאלי עם הגבר 1.\n• ב-CG: מקור זרם במקור נחוץ להטיה נכונה.\nובמגברים דיפרנציאליים — אי אפשר בלעדיו."
+    },
+    {
+      "course": "electronic-circuits",
+      "difficulty": 2,
+      "id": "ec-fc-diff-large",
+      "type": "flashcard",
+      "topic": "diff-amp",
+      "source": {
+        "kind": "lecture",
+        "label": "הרצאה 7"
+      },
+      "front": "זוג דיפרנציאלי — התנהגות באות גדול",
+      "back": "$I_{D1}+I_{D2}=I_0$. כש-$v_{in1}=v_{in2}$ כל צד מקבל $I_0/2$.\nכשההפרש גדל — הזרם עובר לצד אחד; $v_{out1}-v_{out2}$ נע בין $R_DI_0$ ל-$-R_DI_0$.\nההגבר מקסימלי סביב הפרש 0 וקטן ככל שההפרש גדל (לא-ליניאריות)."
+    },
+    {
+      "course": "electronic-circuits",
+      "difficulty": 1,
+      "id": "ec-fc-pole",
+      "type": "flashcard",
+      "topic": "freq-response",
+      "source": {
+        "kind": "lecture",
+        "label": "הרצאה 8"
+      },
+      "front": "קוטב פשוט בבודה",
+      "back": "מעל $\\omega_p$: $-20\\,dB$ לעשור. בתדר הקוטב: $-3\\,dB$ (חצי הספק).\nפאזה: $-90^\\circ$, מסתובבת מעשור לפני הקוטב עד עשור אחריו ($-45^\\circ$ בקוטב)."
+    },
+    {
+      "course": "electronic-circuits",
+      "difficulty": 1,
+      "id": "ec-fc-caps-regions",
+      "type": "flashcard",
+      "topic": "freq-response",
+      "source": {
+        "kind": "lecture",
+        "label": "הרצאה 8"
+      },
+      "front": "CS עם קבלי צימוד וקבלים פרזיטיים — שלושה תחומים",
+      "back": "$\\omega=0$: הכל נתק ⇒ $A_v\\to0$.\nביניים: צימוד = קצר, פרזיטיים = נתק ⇒ $A_v=A_{v,CS}$.\nגבוה: פרזיטיים = קצר ⇒ $A_v\\to0$.\nקבלי צימוד קובעים את התדר הנמוך, הפרזיטיים — את הגבוה."
+    },
+    {
+      "course": "electronic-circuits",
+      "difficulty": 1,
+      "id": "ec-fc-fb-basic",
+      "type": "flashcard",
+      "topic": "feedback",
+      "source": {
+        "kind": "lecture",
+        "label": "הרצאה 9"
+      },
+      "front": "הגבר עם משוב שלילי",
+      "back": "$A_f=\\frac{A}{1+AB}$, ו-$AB$ = הגבר החוג.\n$A$ גדול ⇒ $A_f\\approx\\frac1B$.\nרוחב סרט גדל פי $1+A_0B$ וההגבר קטן פי אותו גורם ⇒ GBP קבוע."
+    },
+    {
+      "course": "electronic-circuits",
+      "difficulty": 2,
+      "id": "ec-fc-fb-types",
+      "type": "flashcard",
+      "topic": "feedback",
+      "source": {
+        "kind": "lecture",
+        "label": "הרצאה 9"
+      },
+      "front": "ארבעת חיבורי המשוב — איזה מגבר כל אחד",
+      "back": "SIPO (תיקון מתח, דגימת מתח): מגבר מתח, $B$ חסר יחידות.\nPISO (תיקון זרם, דגימת זרם): מגבר זרם.\nPIPO (תיקון זרם, דגימת מתח): טרנס-אימפדנס, $[A_f]=\\Omega$.\nSISO (תיקון מתח, דגימת זרם): טרנס-אדמיטנס, $[A_f]=\\Omega^{-1}$.\nיחידות $B$ הפוכות ליחידות $A$."
+    },
+    {
+      "course": "electronic-circuits",
+      "difficulty": 1,
+      "id": "ec-fc-barkhausen",
+      "type": "flashcard",
+      "topic": "feedback",
+      "source": {
+        "kind": "lecture",
+        "label": "הרצאה 10"
+      },
+      "front": "תנאי ברקהאוזן לתנודה",
+      "back": "בתדר $\\omega_1$: $|AB(\\omega_1)|=1$ ופאזה כוללת של $360^\\circ$ סביב החוג (המשוב השלילי עצמו נותן $180^\\circ$, ועוד $180^\\circ$ מהמגבר)."
+    },
+    {
+      "course": "electronic-circuits",
+      "difficulty": 1,
+      "id": "ec-fc-rr",
+      "type": "flashcard",
+      "topic": "feedback",
+      "source": {
+        "kind": "summary",
+        "label": "דף נוסחאות סעיף 15"
+      },
+      "front": "שיטת RR לחישוב הגבר החוג",
+      "back": "פותחים את החוג, מזריקים מקור בדיקה $V_t$ ומודדים את המתח שחוזר:\n$AB=-\\frac{V_{return}}{V_t}$."
+    },
+    {
+      "course": "electronic-circuits",
+      "difficulty": 1,
+      "id": "ec-fc-bistable",
+      "type": "flashcard",
+      "topic": "regenerative",
+      "source": {
+        "kind": "lecture",
+        "label": "הרצאה 10"
+      },
+      "front": "שני מהפכים מצולבים — נקודות העבודה",
+      "back": "שלוש נקודות: שתיים יציבות (ההגבר שם קטן מ-1) ואחת מטא-יציבה (הגבר גבוה — כל הפרעה מתגברת עד לנקודה יציבה). להחלפת מצב: פולס מעבר ל-VM ברוחב קצת יותר מ-2tp."
+    },
+    {
+      "course": "electronic-circuits",
+      "difficulty": 1,
+      "id": "ec-fc-latch-ff",
+      "type": "flashcard",
+      "topic": "regenerative",
+      "source": {
+        "kind": "lecture",
+        "label": "הרצאה 10"
+      },
+      "front": "Latch מול Flip-flop",
+      "back": "Latch: שקוף כל עוד השעון פעיל — רגיש לרמה.\nFlip-flop: מעביר ערך רק בקצה השעון (עולה או יורד) — רגיש לקצה."
+    },
+    {
+      "course": "electronic-circuits",
+      "difficulty": 1,
+      "id": "ec-fc-sr",
+      "type": "flashcard",
+      "topic": "regenerative",
+      "source": {
+        "kind": "lecture",
+        "label": "הרצאה 10"
+      },
+      "front": "SR latch משני שערי NOR",
+      "back": "S=1, R=0 ⇒ Q=1 (set)\nS=0, R=1 ⇒ Q=0 (reset)\nS=R=0 ⇒ שומר את המצב\nS=R=1 ⇒ אסור"
+    },
+    {
+      "course": "electronic-circuits",
+      "difficulty": 1,
+      "id": "ec-fc-charge-share",
+      "type": "flashcard",
+      "topic": "switched-cap",
+      "source": {
+        "kind": "summary",
+        "label": "דף נוסחאות סעיף 16"
+      },
+      "front": "חלוקת מטען בין שני קבלים",
+      "back": "$V=\\frac{C_1V_1+C_2V_2}{C_1+C_2}$ — משימור מטען $\\sum Q_{t_1}=\\sum Q_{t_2}$."
+    },
+    {
+      "course": "electronic-circuits",
+      "difficulty": 2,
+      "id": "ec-fc-sc-res",
+      "type": "flashcard",
+      "topic": "switched-cap",
+      "source": {
+        "kind": "lecture",
+        "label": "הרצאה 12"
+      },
+      "front": "קבל ממותג כנגד",
+      "back": "בכל מחזור עובר מטען $C(v_1-v_2)$ ⇒ $i_{avg}=fC(v_1-v_2)$ ⇒ $R_{eq}=\\frac1{fC}$.\nקבוע הזמן נהיה יחס קבלים: $\\tau=\\frac{C_2}{fC_1}$ — מכוונן ע\"י תדר השעון."
+    },
+    {
+      "course": "electronic-circuits",
+      "difficulty": 1,
+      "id": "ec-fc-sc-clocks",
+      "type": "flashcard",
+      "topic": "switched-cap",
+      "source": {
+        "kind": "lecture",
+        "label": "הרצאה 12"
+      },
+      "front": "דרישות משעוני המתגים במעגל SC",
+      "back": "1. $\\phi_1$ ו-$\\phi_2$ באותו תדר.\n2. לא חופפים.\n3. תדר המיתוג גבוה בהרבה מתדר האות."
+    },
+    {
+      "course": "electronic-circuits",
+      "difficulty": 1,
+      "id": "ec-fc-noise-transfer",
+      "type": "flashcard",
+      "topic": "noise",
+      "source": {
+        "kind": "summary",
+        "label": "דף נוסחאות סעיף 17"
+      },
+      "front": "איך רעש עובר דרך מערכת",
+      "back": "$S_{out}(f)=S_x(f)\\cdot|H(f)|^2$, וההספק הכולל: $\\overline{x^2}=\\int_0^\\infty S_x(f)\\,df$."
+    },
+    {
+      "course": "electronic-circuits",
+      "difficulty": 1,
+      "id": "ec-mc-fb-sensitivity",
+      "type": "multiple-choice",
+      "topic": "feedback",
+      "source": {
+        "kind": "lecture",
+        "label": "הרצאה 9"
+      },
+      "prompt": "מגבר עם $B=0.5$. ההגבר הפתוח $A$ עולה מ-100 ל-1000. מה קורה ל-$A_f$?",
+      "choices": [
+        {
+          "text": "עולה מ-$1.960$ ל-$1.996$ בערך",
+          "correct": true,
+          "explanation": "$\\frac{100}{51}=1.960$, $\\frac{1000}{501}=1.996$ — כמעט $1/B=2$."
+        },
+        {
+          "text": "עולה פי 10",
+          "correct": false,
+          "explanation": "זה בלי משוב. עם משוב $A_f\\approx1/B$."
+        },
+        {
+          "text": "נשאר בדיוק $2$",
+          "correct": false,
+          "explanation": "$1/B$ הוא רק הגבול כש-$A\\to\\infty$."
+        },
+        {
+          "text": "יורד",
+          "correct": false
+        }
+      ],
+      "multiSelect": false
+    },
+    {
+      "course": "electronic-circuits",
+      "difficulty": 2,
+      "id": "ec-mc-gbp",
+      "type": "multiple-choice",
+      "topic": "feedback",
+      "source": {
+        "kind": "lecture",
+        "label": "הרצאה 9"
+      },
+      "prompt": "למגבר הגבר DC של $10^4$ ורוחב סרט של $1\\,kHz$ (קוטב יחיד). סוגרים אותו במשוב כך ש-$A_f=10$. מה רוחב הסרט בערך?",
+      "choices": [
+        {
+          "text": "$1\\,MHz$",
+          "correct": true,
+          "explanation": "GBP $=10^4\\cdot1k=10\\,MHz$ קבוע ⇒ $10M/10=1\\,MHz$."
+        },
+        {
+          "text": "$1\\,kHz$",
+          "correct": false,
+          "explanation": "משוב מגדיל את רוחב הסרט באותו פקטור שבו הוא מקטין את ההגבר."
+        },
+        {
+          "text": "$10\\,MHz$",
+          "correct": false,
+          "explanation": "זה תדר הגבר-אחדות, לא רוחב הסרט כשההגבר 10."
+        },
+        {
+          "text": "$100\\,Hz$",
+          "correct": false
+        }
+      ],
+      "multiSelect": false
+    },
+    {
+      "course": "electronic-circuits",
+      "difficulty": 1,
+      "id": "ec-mc-sipo-r",
+      "type": "multiple-choice",
+      "topic": "feedback",
+      "source": {
+        "kind": "lecture",
+        "label": "הרצאה 9"
+      },
+      "prompt": "משוב SIPO (תיקון מתח בטור בכניסה, דגימת מתח במקביל ביציאה). מה קורה להתנגדויות?",
+      "choices": [
+        {
+          "text": "$R_{in}$ עולה, $R_{out}$ יורד",
+          "correct": true,
+          "explanation": "בדיוק מה שרוצים ממגבר מתח — חיבור טורי מגדיל, מקבילי מקטין."
+        },
+        {
+          "text": "$R_{in}$ יורד, $R_{out}$ עולה",
+          "correct": false,
+          "explanation": "זה PISO (מגבר זרם)."
+        },
+        {
+          "text": "שתיהן עולות",
+          "correct": false,
+          "explanation": "זה SISO."
+        },
+        {
+          "text": "לא משתנות",
+          "correct": false
+        }
+      ],
+      "multiSelect": false
+    },
+    {
+      "course": "electronic-circuits",
+      "difficulty": 1,
+      "id": "ec-mc-pm",
+      "type": "multiple-choice",
+      "topic": "feedback",
+      "source": {
+        "kind": "summary",
+        "label": "דף נוסחאות סעיף 15"
+      },
+      "prompt": "בתדר שבו $|AB|=1$ הפאזה של $AB$ היא $-135^\\circ$. מה ה-Phase Margin?",
+      "choices": [
+        {
+          "text": "$45^\\circ$",
+          "correct": true,
+          "explanation": "$-135-(-180)=45^\\circ$."
+        },
+        {
+          "text": "$135^\\circ$",
+          "correct": false
+        },
+        {
+          "text": "$-45^\\circ$",
+          "correct": false,
+          "explanation": "הסימן הפוך — מחסירים -180."
+        },
+        {
+          "text": "$315^\\circ$",
+          "correct": false
+        }
+      ],
+      "multiSelect": false
+    },
+    {
+      "course": "electronic-circuits",
+      "difficulty": 2,
+      "id": "ec-mc-pos-fb",
+      "type": "multiple-choice",
+      "topic": "feedback",
+      "source": {
+        "kind": "lecture",
+        "label": "הרצאה 10"
+      },
+      "prompt": "משוב חיובי עם $AB=0.9$ (המשוב מתווסף לכניסה). מה ההגבר הכולל?",
+      "choices": [
+        {
+          "text": "$10A$",
+          "correct": true,
+          "explanation": "$A_f=\\frac{A}{1-AB}=\\frac{A}{0.1}$."
+        },
+        {
+          "text": "$\\frac{A}{1.9}$",
+          "correct": false,
+          "explanation": "זו נוסחת המשוב השלילי."
+        },
+        {
+          "text": "אינסוף — תנודה",
+          "correct": false,
+          "explanation": "לתנודה צריך $AB\\ge1$; ב-0.9 הסכום עוד דועך."
+        },
+        {
+          "text": "$0.9A$",
+          "correct": false
+        }
+      ],
+      "multiSelect": false
+    },
+    {
+      "course": "electronic-circuits",
+      "difficulty": 1,
+      "id": "ec-mc-mirror",
+      "type": "multiple-choice",
+      "topic": "biasing-mirrors",
+      "source": {
+        "kind": "lecture",
+        "label": "הרצאה 6"
+      },
+      "prompt": "ראי זרם: $I_{REF}=10\\,\\mu A$ בטרנזיסטור הדיודה ברוחב $W$; טרנזיסטור היציאה ברוחב $4W$, אותו $L$, $\\lambda=0$. מה $I_{out}$?",
+      "choices": [
+        {
+          "text": "$40\\,\\mu A$",
+          "correct": true,
+          "explanation": "אותו $V_{GS}$, הזרם פרופורציוני ל-$W/L$."
+        },
+        {
+          "text": "$10\\,\\mu A$",
+          "correct": false
+        },
+        {
+          "text": "$2.5\\,\\mu A$",
+          "correct": false,
+          "explanation": "היחס הפוך."
+        },
+        {
+          "text": "$20\\,\\mu A$",
+          "correct": false,
+          "explanation": "הזרם ליניארי ב-$W$, לא בשורש."
+        }
+      ],
+      "multiSelect": false
+    },
+    {
+      "course": "electronic-circuits",
+      "difficulty": 2,
+      "id": "ec-mc-mirror-lambda",
+      "type": "multiple-choice",
+      "topic": "biasing-mirrors",
+      "source": {
+        "kind": "lecture",
+        "label": "הרצאה 6"
+      },
+      "prompt": "בראי זרם עם $\\lambda\\neq0$, למה $I_{out}$ לא בדיוק $\\frac{W_1}{W_2}I_{REF}$?",
+      "choices": [
+        {
+          "text": "כי $V_{DS}$ של טרנזיסטור היציאה שונה מזה של הדיודה, והזרם תלוי ב-$(1+\\lambda V_{DS})$",
+          "correct": true,
+          "explanation": "ראי קסקוד מקבע את V_DS ופותר את זה."
+        },
+        {
+          "text": "כי ה-$V_{GS}$ שונה",
+          "correct": false,
+          "explanation": "השערים מחוברים — אותו V_GS."
+        },
+        {
+          "text": "כי טרנזיסטור היציאה באזור האוהמי",
+          "correct": false,
+          "explanation": "זה כבר יציאה מהתנאי של מקור זרם בכלל."
+        },
+        {
+          "text": "כי הדיודה בקטעון",
+          "correct": false
+        }
+      ],
+      "multiSelect": false
+    },
+    {
+      "course": "electronic-circuits",
+      "difficulty": 1,
+      "id": "ec-mc-buffer-loss",
+      "type": "multiple-choice",
+      "topic": "amp-stages",
+      "source": {
+        "kind": "lecture",
+        "label": "הרצאה 6"
+      },
+      "prompt": "דרגה 1: $A'_{v1}=-10$, $R_{out1}=20\\,k\\Omega$. דרגה 2: $R_{in2}=20\\,k\\Omega$, $A'_{v2}=-10$. מה ההגבר הכולל?",
+      "choices": [
+        {
+          "text": "50",
+          "correct": true,
+          "explanation": "$(-10)\\cdot\\frac{20}{20+20}\\cdot(-10)=50$ — חצי מהמתח הולך לאיבוד במחלק."
+        },
+        {
+          "text": "100",
+          "correct": false,
+          "explanation": "שוכח את מחלק המתח בין הדרגות."
+        },
+        {
+          "text": "-100",
+          "correct": false
+        },
+        {
+          "text": "20",
+          "correct": false
+        }
+      ],
+      "multiSelect": false
+    },
+    {
+      "course": "electronic-circuits",
+      "difficulty": 1,
+      "id": "ec-mc-cascode",
+      "type": "multiple-choice",
+      "topic": "amp-stages",
+      "source": {
+        "kind": "lecture",
+        "label": "הרצאה 6"
+      },
+      "prompt": "מה המבנה של דרגת קסקוד?",
+      "choices": [
+        {
+          "text": "CS ואחריו CG",
+          "correct": true
+        },
+        {
+          "text": "CD ואחריו CS",
+          "correct": false
+        },
+        {
+          "text": "שני CS בטור",
+          "correct": false
+        },
+        {
+          "text": "CG ואחריו CD",
+          "correct": false
+        }
+      ],
+      "multiSelect": false
+    },
+    {
+      "course": "electronic-circuits",
+      "difficulty": 1,
+      "id": "ec-mc-diff-decomp",
+      "type": "multiple-choice",
+      "topic": "diff-amp",
+      "source": {
+        "kind": "summary",
+        "label": "דף נוסחאות סעיף 12"
+      },
+      "prompt": "$v_{in1}=1.2\\,V$, $v_{in2}=0.8\\,V$. מה $v_{in,d}$ ו-$v_{in,cm}$?",
+      "choices": [
+        {
+          "text": "$v_{in,d}=0.4\\,V$, $v_{in,cm}=1\\,V$",
+          "correct": true
+        },
+        {
+          "text": "$v_{in,d}=0.2\\,V$, $v_{in,cm}=1\\,V$",
+          "correct": false,
+          "explanation": "$v_{in,d}$ הוא ההפרש המלא, לא חציו."
+        },
+        {
+          "text": "$v_{in,d}=0.4\\,V$, $v_{in,cm}=2\\,V$",
+          "correct": false,
+          "explanation": "cm הוא הממוצע, לא הסכום."
+        },
+        {
+          "text": "$v_{in,d}=2\\,V$, $v_{in,cm}=0.4\\,V$",
+          "correct": false
+        }
+      ],
+      "multiSelect": false
+    },
+    {
+      "course": "electronic-circuits",
+      "difficulty": 1,
+      "id": "ec-mc-diff-why",
+      "type": "multiple-choice",
+      "topic": "diff-amp",
+      "source": {
+        "kind": "lecture",
+        "label": "הרצאה 7"
+      },
+      "prompt": "קו שעון עובר ליד שני קווים של אות דיפרנציאלי ומצמד אליהם אותה הפרעה. מה קורה ליציאה הדיפרנציאלית?",
+      "choices": [
+        {
+          "text": "ההפרעה מתבטלת, כי היא אות משותף (common mode)",
+          "correct": true
+        },
+        {
+          "text": "ההפרעה מוכפלת",
+          "correct": false
+        },
+        {
+          "text": "ההפרעה עוברת בהגבר הדיפרנציאלי",
+          "correct": false,
+          "explanation": "היא זהה בשני הקווים, אז אין לה חלק דיפרנציאלי."
+        },
+        {
+          "text": "תלוי בתדר השעון בלבד",
+          "correct": false
+        }
+      ],
+      "multiSelect": false
+    },
+    {
+      "course": "electronic-circuits",
+      "difficulty": 1,
+      "id": "ec-mc-pole-db",
+      "type": "multiple-choice",
+      "topic": "freq-response",
+      "source": {
+        "kind": "lecture",
+        "label": "הרצאה 8"
+      },
+      "prompt": "מגבר עם קוטב יחיד ב-$1\\,MHz$ והגבר DC של $40\\,dB$. מה ההגבר ב-$100\\,MHz$ (אסימפטוטית)?",
+      "choices": [
+        {
+          "text": "$0\\,dB$",
+          "correct": true,
+          "explanation": "שני עשורים מעל הקוטב: $40-2\\cdot20=0\\,dB$."
+        },
+        {
+          "text": "$20\\,dB$",
+          "correct": false,
+          "explanation": "זה עשור אחד בלבד."
+        },
+        {
+          "text": "$37\\,dB$",
+          "correct": false,
+          "explanation": "-3dB זה רק בתדר הקוטב עצמו."
+        },
+        {
+          "text": "$-40\\,dB$",
+          "correct": false
+        }
+      ],
+      "multiSelect": false
+    },
+    {
+      "course": "electronic-circuits",
+      "difficulty": 1,
+      "id": "ec-mc-coupling",
+      "type": "multiple-choice",
+      "topic": "freq-response",
+      "source": {
+        "kind": "lecture",
+        "label": "הרצאה 8"
+      },
+      "prompt": "במגבר CS עם קבלי צימוד גדולים וקבלים פרזיטיים קטנים — מי קובע את תדר הקיטעון הנמוך?",
+      "choices": [
+        {
+          "text": "קבלי הצימוד",
+          "correct": true,
+          "explanation": "בתדר נמוך הם כבר לא קצר. הפרזיטיים עדיין נתק."
+        },
+        {
+          "text": "הקבלים הפרזיטיים $C_{gs}, C_{gd}$",
+          "correct": false,
+          "explanation": "הם קובעים את התדר הגבוה."
+        },
+        {
+          "text": "$r_o$",
+          "correct": false
+        },
+        {
+          "text": "אין תדר קיטעון נמוך",
+          "correct": false
+        }
+      ],
+      "multiSelect": false
+    },
+    {
+      "course": "electronic-circuits",
+      "difficulty": 1,
+      "id": "ec-mc-zvtc",
+      "type": "multiple-choice",
+      "topic": "freq-response",
+      "source": {
+        "kind": "summary",
+        "label": "דף נוסחאות סעיף 14"
+      },
+      "prompt": "ZVTC: $C_1=2\\,pF$ רואה $R_{th}=5\\,k\\Omega$, $C_2=1\\,pF$ רואה $10\\,k\\Omega$. מה $BW$ (ב-rad/s)?",
+      "choices": [
+        {
+          "text": "$50\\,Mrad/s$",
+          "correct": true,
+          "explanation": "$\\sum RC=10n+10n=20\\,ns$, $BW=1/20n$."
+        },
+        {
+          "text": "$100\\,Mrad/s$",
+          "correct": false,
+          "explanation": "לוקח רק קבוע זמן אחד."
+        },
+        {
+          "text": "$200\\,Mrad/s$",
+          "correct": false
+        },
+        {
+          "text": "$25\\,Mrad/s$",
+          "correct": false
+        }
+      ],
+      "multiSelect": false
+    },
+    {
+      "course": "electronic-circuits",
+      "difficulty": 1,
+      "id": "ec-mc-sr-forbidden",
+      "type": "multiple-choice",
+      "topic": "regenerative",
+      "source": {
+        "kind": "lecture",
+        "label": "הרצאה 10"
+      },
+      "prompt": "ב-SR latch משני NOR, איזה מצב כניסות אסור?",
+      "choices": [
+        {
+          "text": "S=1, R=1",
+          "correct": true
+        },
+        {
+          "text": "S=0, R=0",
+          "correct": false,
+          "explanation": "זה מצב השמירה (זיכרון)."
+        },
+        {
+          "text": "S=1, R=0",
+          "correct": false,
+          "explanation": "זה set."
+        },
+        {
+          "text": "S=0, R=1",
+          "correct": false,
+          "explanation": "זה reset."
+        }
+      ],
+      "multiSelect": false
+    },
+    {
+      "course": "electronic-circuits",
+      "difficulty": 1,
+      "id": "ec-mc-metastable",
+      "type": "multiple-choice",
+      "topic": "regenerative",
+      "source": {
+        "kind": "lecture",
+        "label": "הרצאה 10"
+      },
+      "prompt": "למה הנקודה האמצעית (C) של שני מהפכים מצולבים לא יציבה?",
+      "choices": [
+        {
+          "text": "כי ההגבר שם גדול מ-1 — כל הפרעה מתגברת סביב החוג",
+          "correct": true
+        },
+        {
+          "text": "כי ההגבר שם קטן מ-1",
+          "correct": false,
+          "explanation": "זה מה שהופך את A ו-B ליציבות."
+        },
+        {
+          "text": "כי שני הטרנזיסטורים בקטעון",
+          "correct": false
+        },
+        {
+          "text": "כי אין שם זרם",
+          "correct": false
+        }
+      ],
+      "multiSelect": false
+    },
+    {
+      "course": "electronic-circuits",
+      "difficulty": 1,
+      "id": "ec-mc-charge-share",
+      "type": "multiple-choice",
+      "topic": "switched-cap",
+      "source": {
+        "kind": "summary",
+        "label": "דף נוסחאות סעיף 16"
+      },
+      "prompt": "$C_1=1\\,pF$ טעון ל-$1\\,V$, $C_2=3\\,pF$ פרוק ($0\\,V$). מחברים ביניהם במתג. מה המתח הסופי?",
+      "choices": [
+        {
+          "text": "$0.25\\,V$",
+          "correct": true,
+          "explanation": "$\\frac{1p\\cdot1+3p\\cdot0}{4p}=0.25\\,V$."
+        },
+        {
+          "text": "$0.5\\,V$",
+          "correct": false,
+          "explanation": "זה ממוצע פשוט — נכון רק לקבלים שווים."
+        },
+        {
+          "text": "$0.75\\,V$",
+          "correct": false,
+          "explanation": "היחס הפוך."
+        },
+        {
+          "text": "$1\\,V$",
+          "correct": false
+        }
+      ],
+      "multiSelect": false
+    },
+    {
+      "course": "electronic-circuits",
+      "difficulty": 1,
+      "id": "ec-mc-sc-res",
+      "type": "multiple-choice",
+      "topic": "switched-cap",
+      "source": {
+        "kind": "lecture",
+        "label": "הרצאה 12"
+      },
+      "prompt": "קבל של $1\\,pF$ ממותג בתדר $1\\,MHz$. מה ההתנגדות השקולה?",
+      "choices": [
+        {
+          "text": "$1\\,M\\Omega$",
+          "correct": true,
+          "explanation": "$R=\\frac1{fC}=\\frac1{10^6\\cdot10^{-12}}$."
+        },
+        {
+          "text": "$1\\,k\\Omega$",
+          "correct": false
+        },
+        {
+          "text": "$1\\,\\mu\\Omega$",
+          "correct": false,
+          "explanation": "זה fC, לא ההופכי."
+        },
+        {
+          "text": "$159\\,k\\Omega$",
+          "correct": false,
+          "explanation": "אין פה 2π."
+        }
+      ],
+      "multiSelect": false
+    },
+    {
+      "course": "electronic-circuits",
+      "difficulty": 1,
+      "id": "ec-mc-sc-why",
+      "type": "multiple-choice",
+      "topic": "switched-cap",
+      "source": {
+        "kind": "lecture",
+        "label": "הרצאה 12"
+      },
+      "prompt": "מה היתרון המרכזי של מסנן בקבלים ממותגים על פני RC בשבב?",
+      "choices": [
+        {
+          "text": "התמסורת נקבעת ע\"י יחס קבלים ותדר שעון — מדויקים בשבב, ובלי נגדים ענקיים",
+          "correct": true
+        },
+        {
+          "text": "הוא רציף בזמן ואין בו דגימה",
+          "correct": false,
+          "explanation": "להפך — האותות נדגמים."
+        },
+        {
+          "text": "הוא לא צריך שעון",
+          "correct": false
+        },
+        {
+          "text": "הוא לא רועש בכלל",
+          "correct": false
+        }
+      ],
+      "multiSelect": false
+    },
+    {
+      "course": "electronic-circuits",
+      "difficulty": 2,
+      "id": "ec-mc-noise-bw",
+      "type": "multiple-choice",
+      "topic": "noise",
+      "source": {
+        "kind": "summary",
+        "label": "דף נוסחאות סעיף 17"
+      },
+      "prompt": "רעש לבן עובר דרך מסנן אידאלי. מצמצמים את רוחב הסרט פי 4. מה קורה ל-$v_{rms}$ של הרעש?",
+      "choices": [
+        {
+          "text": "קטן פי 2",
+          "correct": true,
+          "explanation": "ההספק ($\\overline{v^2}$) קטן פי 4, וה-rms הוא השורש."
+        },
+        {
+          "text": "קטן פי 4",
+          "correct": false,
+          "explanation": "זה ההספק, לא ה-rms."
+        },
+        {
+          "text": "לא משתנה",
+          "correct": false
+        },
+        {
+          "text": "קטן פי 16",
+          "correct": false
+        }
+      ],
+      "multiSelect": false
+    },
+    {
+      "course": "electronic-circuits",
+      "difficulty": 1,
+      "id": "ec-mc-noise-gain",
+      "type": "multiple-choice",
+      "topic": "noise",
+      "source": {
+        "kind": "summary",
+        "label": "דף נוסחאות סעיף 17"
+      },
+      "prompt": "מגבר עם $|H|=10$ בכל הפס. בכניסה רעש עם $S_v=10^{-16}\\,V^2/Hz$. מה $S_{out}$?",
+      "choices": [
+        {
+          "text": "$10^{-14}\\,V^2/Hz$",
+          "correct": true,
+          "explanation": "$S_{out}=S_x|H|^2=10^{-16}\\cdot100$."
+        },
+        {
+          "text": "$10^{-15}\\,V^2/Hz$",
+          "correct": false,
+          "explanation": "צריך $|H|^2$, לא $|H|$."
+        },
+        {
+          "text": "$10^{-16}\\,V^2/Hz$",
+          "correct": false
+        },
+        {
+          "text": "$10^{-12}\\,V^2/Hz$",
+          "correct": false
+        }
+      ],
+      "multiSelect": false
+    },
+    {
+      "course": "electronic-circuits",
+      "difficulty": 1,
+      "id": "ec-mc-cmos-voh",
+      "type": "multiple-choice",
+      "topic": "vtc",
+      "source": {
+        "kind": "lecture",
+        "label": "הרצאה 3"
+      },
+      "prompt": "במהפך CMOS סטטי, מה $V_{OH}$ ו-$V_{OL}$?",
+      "choices": [
+        {
+          "text": "$V_{OH}=V_{DD}$, $V_{OL}=0$",
+          "correct": true,
+          "explanation": "בכל מצב יציב אחד הטרנזיסטורים כבוי, אין זרם ואין מפל מתח על הדולק."
+        },
+        {
+          "text": "$V_{OH}=V_{DD}-V_T$, $V_{OL}=0$",
+          "correct": false,
+          "explanation": "זה מאפיין מתג NMOS שמעביר 1, לא מהפך CMOS."
+        },
+        {
+          "text": "$V_{OH}=V_{DD}$, $V_{OL}>0$ שתלוי ביחס הגדלים",
+          "correct": false,
+          "explanation": "זה מהפך יחסי (עומס נגד / NMOS)."
+        },
+        {
+          "text": "$V_{OH}=V_{DD}/2$",
+          "correct": false
+        }
+      ],
+      "multiSelect": false
+    },
+    {
+      "course": "electronic-circuits",
+      "difficulty": 1,
+      "id": "ec-mc-delay-calc",
+      "type": "multiple-choice",
+      "topic": "delay-power",
+      "source": {
+        "kind": "summary",
+        "label": "דף נוסחאות סעיף 7"
+      },
+      "prompt": "קבל $20\\,fF$ נפרק מ-$1\\,V$ ל-$0.5\\,V$ בזרם ממוצע של $100\\,\\mu A$. כמה זמן זה לוקח בערך?",
+      "choices": [
+        {
+          "text": "$100\\,ps$",
+          "correct": true,
+          "explanation": "$\\Delta t=\\frac{20f\\cdot0.5}{100\\mu}=10^{-10}\\,s$."
+        },
+        {
+          "text": "$200\\,ps$",
+          "correct": false,
+          "explanation": "$\\Delta V_C$ הוא $0.5\\,V$, לא $1\\,V$."
+        },
+        {
+          "text": "$10\\,ps$",
+          "correct": false
+        },
+        {
+          "text": "$1\\,ns$",
+          "correct": false
+        }
+      ],
+      "multiSelect": false
+    },
+    {
+      "course": "electronic-circuits",
+      "difficulty": 1,
+      "id": "ec-mc-le-h",
+      "type": "multiple-choice",
+      "topic": "logical-effort",
+      "source": {
+        "kind": "summary",
+        "label": "דף נוסחאות סעיף 9"
+      },
+      "prompt": "שער עם $g=4/3$ מניע עומס של $12\\,C$, וקבל הכניסה שלו $4\\,C$. מה מאמץ הדרגה $f$?",
+      "choices": [
+        {
+          "text": "4",
+          "correct": true,
+          "explanation": "$h=12/4=3$, $f=gh=\\frac43\\cdot3=4$."
+        },
+        {
+          "text": "3",
+          "correct": false,
+          "explanation": "זה רק h."
+        },
+        {
+          "text": "$\\frac{13}3$",
+          "correct": false,
+          "explanation": "f = g·h, לא g+h."
+        },
+        {
+          "text": "16",
+          "correct": false
+        }
+      ],
+      "multiSelect": false
+    },
+    {
+      "course": "electronic-circuits",
+      "difficulty": 1,
+      "id": "ec-con-mos-switch",
+      "type": "concept",
+      "topic": "switches",
+      "source": {
+        "kind": "tutorial",
+        "label": "תרגול 1"
+      },
+      "title": "טרנזיסטור MOS כמתג",
+      "body": "ל-MOS ארבעה הדקים: Source, Gate, Drain, Bulk. המתחים נמדדים יחסית ל-Source.\nב-NMOS, ה-Drain הוא תמיד הצומת עם המתח הגבוה יותר — כלומר \"מי המקור\" נקבע לפי המתחים, לא לפי הציור.\nשלושה מצבים (סעיף 2):\n• $V_{GS}<V_T$: קטעון, $I_D=0$ — מתג פתוח.\n• $V_{DS}\\le V_{GS}-V_T$: אוהמי — מתג סגור עם התנגדות.\n• $V_{DS}\\ge V_{GS}-V_T$: רוויה — מקור זרם.\nמגבלה: מתג NMOS טוען קבל רק עד $V_{DD}-V_T$ — כשהיציאה מתקרבת לשם, $V_{GS}$ יורד ל-$V_T$ והטרנזיסטור נכבה.\nאפקט המצע (סעיף 3): כש-$V_{SB}>0$ הסף עולה, $V_T=V_{T0}+\\gamma(\\sqrt{|V_{SB}|+|2\\Phi_F|}-\\sqrt{|2\\Phi_F|})$ — וזה מחמיר את הבעיה.",
+      "intuition": "ה-NMOS \"נדלק\" לפי המתח בין השער למקור. כשהוא מעביר 1, המקור הוא בעצם היציאה — וככל שהיא עולה, הוא נדלק פחות. לכן NMOS טוב בהעברת 0 וחלש בהעברת 1, ו-PMOS הפוך. שער תמסורת שם את שניהם במקביל, וכל אחד מכסה את החולשה של השני.",
+      "example": "$V_{DD}=5\\,V$, $V_T=1\\,V$ (בלי אפקט מצע): מתג NMOS עם שער ב-$5\\,V$ טוען את הקבל לכל היותר ל-$4\\,V$. עם אפקט מצע הסף עולה כשהיציאה עולה, אז זה נעצר עוד קודם.",
+      "links": [
+        {
+          "title": "Wikipedia – Pass transistor logic",
+          "url": "https://en.wikipedia.org/wiki/Pass_transistor_logic"
+        },
+        {
+          "title": "Wikipedia – Transmission gate",
+          "url": "https://en.wikipedia.org/wiki/Transmission_gate"
+        }
+      ]
+    },
+    {
+      "course": "electronic-circuits",
+      "difficulty": 1,
+      "id": "ec-con-cmos-gates",
+      "type": "concept",
+      "topic": "cmos-gates",
+      "source": {
+        "kind": "tutorial",
+        "label": "תרגול 3"
+      },
+      "title": "בניית שער CMOS: רשת משיכה למטה ולמעלה",
+      "body": "שלוש טכנולוגיות שלמדנו: עומס נגד, עומס טרנזיסטור (enhancement), ו-CMOS. בשתי הראשונות הלוגיקה ברשת NMOS ועומס יחיד למעלה — והן \"יחסיות\": עובדות רק אם יש יחס חוזקים נכון.\nב-CMOS יש שתי רשתות עם אותו מספר טרנזיסטורים:\n• רשת NMOS (pull-down) מממשת את $\\overline F$ — כשהפונקציה מתקיימת יש מסלול לאדמה.\n• רשת PMOS (pull-up) מממשת את $F$.\n• כל כניסה מחוברת לשני טרנזיסטורים — אחד בכל רשת.\nהכלל: טור ב-NMOS ⇒ מקביל ב-PMOS, ומקביל ב-NMOS ⇒ טור ב-PMOS.\nמימוש נכון: כשרשת אחת מוליכה, השנייה מנותקת — וכך אין הספק סטטי והרמות מלאות.",
+      "intuition": "NMOS בטור = AND (צריך את שניהם כדי לפרוק), NMOS במקביל = OR. ה-PMOS נדלק ב-0, ולכן הדואלי שלו בדיוק משלים את המקרים שבהם ה-NMOS כבוי.",
+      "example": "$F=\\overline{A+BC}$: ב-NMOS — $A$ במקביל לטור של $B,C$. ב-PMOS — $A$ בטור עם מקביל של $B,C$. 6 טרנזיסטורים.\nNAND2: שני NMOS בטור, שני PMOS במקביל.",
+      "links": [
+        {
+          "title": "Wikipedia – CMOS",
+          "url": "https://en.wikipedia.org/wiki/CMOS"
+        },
+        {
+          "title": "Wikipedia – NAND gate",
+          "url": "https://en.wikipedia.org/wiki/NAND_gate"
+        }
+      ]
+    },
+    {
+      "course": "electronic-circuits",
+      "difficulty": 1,
+      "id": "ec-con-noise-margins",
+      "type": "concept",
+      "topic": "vtc",
+      "source": {
+        "kind": "tutorial",
+        "label": "תרגול 2"
+      },
+      "title": "חסינות רעש מול שולי רעש",
+      "body": "$V_{IL}$ ו-$V_{IH}$: הנקודות שבהן שיפוע ה-VTC הוא $-1$. בין שתיהן ההגבר גדול מ-1 בערכו המוחלט, ושם המהפך \"משפר\" את הרמות.\nחסינות רעש (noise robustness) — גישה מציאותית, רעש בצומת אחד בלבד:\n$$NR_H=V_{OH}-V_M,\\qquad NR_L=V_M-V_{OL}$$\nשולי רעש (noise margin) — גישה שמרנית, רעש בכל הצמתים בכיוון הגרוע:\n$$NM_H=V_{OH}-V_{IH},\\qquad NM_L=V_{IL}-V_{OL},\\qquad NM=\\min(NM_H,NM_L)$$",
+      "intuition": "בכל מהפך צריך הגבר (בערך מוחלט) גדול מ-1 באופיין, אחרת אי אפשר להגדיל את המרחק בין 0 ל-1. מחוץ ל-$[V_{IL},V_{IH}]$ השיפוע קטן מ-1, כלומר רעש בכניסה מגיע מוקטן ליציאה.",
+      "example": "$V_{OH}=5$, $V_{OL}=0.5$, $V_{IH}=3$, $V_{IL}=1.5$, $V_M=2.2$: $NM_H=2$, $NM_L=1$, $NM=1\\,V$; $NR_H=2.8$, $NR_L=1.7$.",
+      "links": [
+        {
+          "title": "Wikipedia – Noise margin",
+          "url": "https://en.wikipedia.org/wiki/Noise_margin"
+        }
+      ]
+    },
+    {
+      "course": "electronic-circuits",
+      "difficulty": 1,
+      "id": "ec-fc-drain",
+      "type": "flashcard",
+      "topic": "switches",
+      "source": {
+        "kind": "tutorial",
+        "label": "תרגול 1"
+      },
+      "front": "איך יודעים איזה הדק הוא ה-Drain ב-NMOS?",
+      "back": "הצומת עם המתח הגבוה יותר הוא ה-Drain (הטרנזיסטור סימטרי). הזרם הקונבנציונלי זורם מה-Drain ל-Source."
+    },
+    {
+      "course": "electronic-circuits",
+      "difficulty": 1,
+      "id": "ec-fc-nmos-pass",
+      "type": "flashcard",
+      "topic": "switches",
+      "source": {
+        "kind": "tutorial",
+        "label": "תרגול 3"
+      },
+      "front": "עד איזה מתח מתג NMOS יכול לטעון קבל?",
+      "back": "עד $V_{DD}-V_T$ (שער ב-$V_{DD}$): ככל שהיציאה עולה $V_{GS}$ קטן, וב-$V_{out}=V_{DD}-V_T$ הטרנזיסטור נכבה. אפקט המצע מעלה את $V_T$ ומחמיר את זה. NMOS מעביר 0 מלא, PMOS מעביר 1 מלא."
+    },
+    {
+      "course": "electronic-circuits",
+      "difficulty": 2,
+      "id": "ec-fc-body",
+      "type": "flashcard",
+      "topic": "switches",
+      "source": {
+        "kind": "summary",
+        "label": "דף נוסחאות סעיף 3"
+      },
+      "front": "אפקט המצע",
+      "back": "$V_T=V_{T0}+\\gamma\\left(\\sqrt{|V_{SB}|+|2\\Phi_F|}-\\sqrt{|2\\Phi_F|}\\right)$\n$\\gamma=\\pm\\frac1{C_{ox}}\\sqrt{2q\\varepsilon_0\\varepsilon_{ox}N_x}$; ב-NMOS $\\gamma>0$, ב-PMOS $\\gamma<0$.\n$V_{SB}$ גדל ⇒ $|V_T|$ גדל."
+    },
+    {
+      "course": "electronic-circuits",
+      "difficulty": 1,
+      "id": "ec-fc-k",
+      "type": "flashcard",
+      "topic": "switches",
+      "source": {
+        "kind": "summary",
+        "label": "דף נוסחאות סעיף 1"
+      },
+      "front": "קבוע הטרנזיסטור $k$ וקיבול השער",
+      "back": "$k=k_p\\frac WL=\\mu C_{ox}\\frac WL\\;[A/V^2]$\n$C_{gate}=C_{ox}\\cdot L\\cdot W$\nרוחב גדול ⇒ יותר זרם, אבל גם יותר קיבול."
+    },
+    {
+      "course": "electronic-circuits",
+      "difficulty": 1,
+      "id": "ec-fc-sym-inv",
+      "type": "flashcard",
+      "topic": "cmos-gates",
+      "source": {
+        "kind": "tutorial",
+        "label": "תרגול 3"
+      },
+      "front": "למה ה-PMOS במהפך סימטרי רחב פי 2 מה-NMOS?",
+      "back": "ניידות האלקטרונים גדולה פי 2 מניידות החורים. PMOS ברוחב כפול מקבל אותו $k$, ועם $|V_{Tp}|=V_{Tn}$ זמני העלייה והירידה שווים."
+    },
+    {
+      "course": "electronic-circuits",
+      "difficulty": 1,
+      "id": "ec-fc-cmos-dual",
+      "type": "flashcard",
+      "topic": "cmos-gates",
+      "source": {
+        "kind": "tutorial",
+        "label": "תרגול 3"
+      },
+      "front": "כלל הדואליות ב-CMOS",
+      "back": "טור ברשת ה-NMOS ⇒ מקביל ברשת ה-PMOS, ולהפך. ה-NMOS מממש את F̄, ה-PMOS מממש את F. כל כניסה נכנסת לטרנזיסטור אחד בכל רשת."
+    },
+    {
+      "course": "electronic-circuits",
+      "difficulty": 1,
+      "id": "ec-fc-nm",
+      "type": "flashcard",
+      "topic": "vtc",
+      "source": {
+        "kind": "tutorial",
+        "label": "תרגול 2"
+      },
+      "front": "$V_{IL}$, $V_{IH}$ ושולי רעש",
+      "back": "$V_{IL},V_{IH}$: נקודות שבהן $\\frac{dV_{out}}{dV_{in}}=-1$.\n$NM_H=V_{OH}-V_{IH}$, $NM_L=V_{IL}-V_{OL}$, $NM=\\min(NM_H,NM_L)$."
+    },
+    {
+      "course": "electronic-circuits",
+      "difficulty": 1,
+      "id": "ec-fc-timing-defs",
+      "type": "flashcard",
+      "topic": "delay-power",
+      "source": {
+        "kind": "tutorial",
+        "label": "תרגול 3"
+      },
+      "front": "הגדרות זמנים: $t_r$, $t_f$, $t_{pHL}$, $t_{pLH}$",
+      "back": "$t_r$: מ-10% ל-90% מהשינוי. $t_f$: מ-90% ל-10%.\n$t_{pHL}$ / $t_{pLH}$: מ-50% שינוי בכניסה ל-50% שינוי ביציאה (יציאה נפרקת / נטענת).\nבקורס הכניסה תמיד מדרגה, אז $t_p$ = מהמדרגה עד 50% שינוי ביציאה."
+    },
+    {
+      "course": "electronic-circuits",
+      "difficulty": 2,
+      "id": "ec-fc-ratioed-static",
+      "type": "flashcard",
+      "topic": "vtc",
+      "source": {
+        "kind": "tutorial",
+        "label": "תרגול 2"
+      },
+      "front": "הספק סטטי במהפך עם נגד כעומס",
+      "back": "כשהיציאה נמוכה (NMOS דולק), זורם זרם קבוע מ-$V_{DD}$ דרך הנגד לאדמה: $P=V_{DD}\\cdot I=V_{DD}\\frac{V_{DD}-V_{OL}}{R_L}$. כשהיציאה גבוהה — אין זרם. ב-CMOS אין הספק סטטי באף מצב."
+    },
+    {
+      "course": "electronic-circuits",
+      "difficulty": 1,
+      "id": "ec-mc-pass-max",
+      "type": "multiple-choice",
+      "topic": "switches",
+      "source": {
+        "kind": "tutorial",
+        "label": "תרגול 3"
+      },
+      "prompt": "מתג NMOS, השער ב-$V_{DD}=5\\,V$, $V_T=1\\,V$ (בלי אפקט מצע). הכניסה ב-$5\\,V$ והקבל ביציאה מתחיל ב-0. לאיזה מתח הקבל יגיע?",
+      "choices": [
+        {
+          "text": "$4\\,V$",
+          "correct": true,
+          "explanation": "ב-$V_{out}=V_{DD}-V_T$ מתקיים $V_{GS}=V_T$ והטרנזיסטור נכבה."
+        },
+        {
+          "text": "$5\\,V$",
+          "correct": false,
+          "explanation": "זה מה ששער תמסורת (NMOS+PMOS) היה נותן."
+        },
+        {
+          "text": "$1\\,V$",
+          "correct": false
+        },
+        {
+          "text": "$2.5\\,V$",
+          "correct": false
+        }
+      ],
+      "multiSelect": false
+    },
+    {
+      "course": "electronic-circuits",
+      "difficulty": 1,
+      "id": "ec-mc-pass-zero",
+      "type": "multiple-choice",
+      "topic": "switches",
+      "source": {
+        "kind": "tutorial",
+        "label": "תרגול 3"
+      },
+      "prompt": "איזה מתג מעביר גם 0 וגם 1 ברמה מלאה?",
+      "choices": [
+        {
+          "text": "שער תמסורת: NMOS ו-PMOS במקביל",
+          "correct": true
+        },
+        {
+          "text": "NMOS בודד",
+          "correct": false,
+          "explanation": "מעביר 0 מלא, 1 רק עד $V_{DD}-V_T$."
+        },
+        {
+          "text": "PMOS בודד",
+          "correct": false,
+          "explanation": "מעביר 1 מלא, 0 רק עד $|V_{Tp}|$."
+        },
+        {
+          "text": "שני NMOS בטור",
+          "correct": false
+        }
+      ],
+      "multiSelect": false
+    },
+    {
+      "course": "electronic-circuits",
+      "difficulty": 1,
+      "id": "ec-mc-region",
+      "type": "multiple-choice",
+      "topic": "switches",
+      "source": {
+        "kind": "summary",
+        "label": "דף נוסחאות סעיף 2"
+      },
+      "prompt": "NMOS עם $V_T=1\\,V$, $V_{GS}=3\\,V$, $V_{DS}=1.5\\,V$. באיזה מצב הוא?",
+      "choices": [
+        {
+          "text": "אוהמי (ליניארי)",
+          "correct": true,
+          "explanation": "$V_{GS}-V_T=2>V_{DS}=1.5$."
+        },
+        {
+          "text": "רוויה",
+          "correct": false,
+          "explanation": "לרוויה צריך $V_{DS}\\ge2\\,V$."
+        },
+        {
+          "text": "קטעון",
+          "correct": false,
+          "explanation": "$V_{GS}>V_T$."
+        },
+        {
+          "text": "אי אפשר לדעת",
+          "correct": false
+        }
+      ],
+      "multiSelect": false
+    },
+    {
+      "course": "electronic-circuits",
+      "difficulty": 1,
+      "id": "ec-mc-nand-cmos",
+      "type": "multiple-choice",
+      "topic": "cmos-gates",
+      "source": {
+        "kind": "tutorial",
+        "label": "תרגול 3"
+      },
+      "prompt": "איך בנוי NAND2 ב-CMOS?",
+      "choices": [
+        {
+          "text": "שני NMOS בטור, שני PMOS במקביל",
+          "correct": true,
+          "explanation": "הפלט יורד ל-0 רק כששתי הכניסות 1 — טור ב-NMOS."
+        },
+        {
+          "text": "שני NMOS במקביל, שני PMOS בטור",
+          "correct": false,
+          "explanation": "זה NOR2."
+        },
+        {
+          "text": "הכל בטור",
+          "correct": false
+        },
+        {
+          "text": "NMOS בטור ונגד למעלה",
+          "correct": false,
+          "explanation": "זו לוגיקה יחסית, לא CMOS."
+        }
+      ],
+      "multiSelect": false
+    },
+    {
+      "course": "electronic-circuits",
+      "difficulty": 1,
+      "id": "ec-mc-cmos-count",
+      "type": "multiple-choice",
+      "topic": "cmos-gates",
+      "source": {
+        "kind": "tutorial",
+        "label": "תרגול 3"
+      },
+      "prompt": "כמה טרנזיסטורים צריך כדי לממש $F=\\overline{A+BC}$ ב-CMOS משלים?",
+      "choices": [
+        {
+          "text": "6",
+          "correct": true,
+          "explanation": "3 כניסות, כל אחת לשני טרנזיסטורים."
+        },
+        {
+          "text": "3",
+          "correct": false,
+          "explanation": "זו רק רשת אחת."
+        },
+        {
+          "text": "4",
+          "correct": false,
+          "explanation": "N+1 — זה לוגיקה יחסית."
+        },
+        {
+          "text": "8",
+          "correct": false
+        }
+      ],
+      "multiSelect": false
+    },
+    {
+      "course": "electronic-circuits",
+      "difficulty": 1,
+      "id": "ec-mc-nm",
+      "type": "multiple-choice",
+      "topic": "vtc",
+      "source": {
+        "kind": "tutorial",
+        "label": "תרגול 2"
+      },
+      "prompt": "$V_{OH}=4.5$, $V_{OL}=0.3$, $V_{IH}=2.9$, $V_{IL}=1.6$. מה $NM$?",
+      "choices": [
+        {
+          "text": "$1.3\\,V$",
+          "correct": true,
+          "explanation": "$NM_H=1.6$, $NM_L=1.3$, המינימום $1.3$."
+        },
+        {
+          "text": "$1.6\\,V$",
+          "correct": false,
+          "explanation": "זה NM_H; לוקחים את המינימום."
+        },
+        {
+          "text": "$4.2\\,V$",
+          "correct": false
+        },
+        {
+          "text": "$2.9\\,V$",
+          "correct": false
+        }
+      ],
+      "multiSelect": false
+    },
+    {
+      "course": "electronic-circuits",
+      "difficulty": 1,
+      "id": "ec-mc-tp-def",
+      "type": "multiple-choice",
+      "topic": "delay-power",
+      "source": {
+        "kind": "tutorial",
+        "label": "תרגול 3"
+      },
+      "prompt": "הכניסה למהפך היא מדרגה מ-0 ל-$V_{DD}$. איך מוגדר $t_{pHL}$ בקורס?",
+      "choices": [
+        {
+          "text": "הזמן מהמדרגה עד שהיציאה ירדה ב-50% מהשינוי",
+          "correct": true
+        },
+        {
+          "text": "הזמן שבו היציאה יורדת מ-90% ל-10%",
+          "correct": false,
+          "explanation": "זה $t_f$."
+        },
+        {
+          "text": "הזמן עד שהיציאה מגיעה ל-0",
+          "correct": false
+        },
+        {
+          "text": "הזמן שבו היציאה עולה מ-10% ל-90%",
+          "correct": false,
+          "explanation": "זה $t_r$."
+        }
+      ],
+      "multiSelect": false
+    },
+    {
+      "course": "electronic-circuits",
+      "difficulty": 1,
+      "id": "ec-mc-static-power",
+      "type": "multiple-choice",
+      "topic": "vtc",
+      "source": {
+        "kind": "tutorial",
+        "label": "תרגול 2"
+      },
+      "prompt": "באיזה מהפך יש הספק סטטי כשהיציאה נמוכה?",
+      "choices": [
+        {
+          "text": "מהפך עם נגד כעומס",
+          "correct": true,
+          "explanation": "NMOS דולק והנגד מחובר ל-VDD — זרם קבוע."
+        },
+        {
+          "text": "מהפך CMOS",
+          "correct": false,
+          "explanation": "ב-CMOS ה-PMOS כבוי כשהיציאה נמוכה."
+        },
+        {
+          "text": "אף אחד",
+          "correct": false
+        },
+        {
+          "text": "רק כשהיציאה גבוהה",
+          "correct": false
+        }
+      ],
+      "multiSelect": false
     }
   ]
 }

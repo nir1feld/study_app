@@ -1,6 +1,9 @@
-// Generates courses/electronic-circuits/questions.json (batch 1: analog small-signal part).
+// Generates courses/electronic-circuits/questions.json 
+// Batch 1 (this file): small signal, basic stages, Miller. Batch 2: circuits-2.mjs, batch 3: circuits-3.mjs.
 // Sources: course formula sheet (דף נוסחאות), Lecture 5 (Dyskin 2026), tutorial 5.
 import fs from 'node:fs';
+import batch2 from './circuits-2.mjs';
+import batch3 from './circuits-3.mjs';
 const R = String.raw;
 const C = 'electronic-circuits';
 const FS = (s) => ({ kind: 'summary', label: 'דף נוסחאות ' + s });
@@ -202,6 +205,9 @@ mc('ec-mc-dynpower', 'delay-power', FS('סעיף 8'), R`מורידים את $V_{
   { text: 'לא משתנה', correct: false },
   { text: R`פי $2.37$`, correct: false },
 ], { difficulty: 2 });
+
+batch2({ add, fc, mc, FS });
+batch3({ add, fc, mc, FS });
 
 fs.writeFileSync(process.argv[2], JSON.stringify({ version: 1, questions: q }, null, 2) + '\n');
 console.log('wrote', q.length, 'items:', Object.entries(q.reduce((m, x) => ((m[x.type] = (m[x.type] || 0) + 1), m), {})).map((e) => e.join('=')).join(', '));

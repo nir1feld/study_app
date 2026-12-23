@@ -44,9 +44,13 @@ Live: https://nir1feld.github.io/study_app/ · Repo: nir1feld/study_app (public)
 - Math: KaTeX via `$...$` / `$$...$$` inside any text field (ui.ts richInline); fixes Hebrew/math mixing.
 - Courses have optional status current|past, semester, goal (summary/uses/storyline), labs[] (registry in src/labs/).
 - New question type 'concept' (topic summary card) → 'סיכומי נושאים' screen.
-- Electronic Circuits (044137): 36 items (6 concepts, 17 flashcards, 13 MC) on small signal / stages / Miller
-  from formula sheet + lecture 5; equivalent-circuits lab (4 stages w/ MNA check, linearization, Miller, challenge).
-  Remaining topics (digital, mirrors, diff-amp, freq, feedback, ...) still need content. Exam date unknown.
+- Electronic Circuits (044137): 116 items (23 concepts, 48 flashcards, 45 MC) covering all 14 topics, from the
+  formula sheet, lectures 1–12 and tutorials 1–3 (scripts/gen-circuits.mjs + circuits-2.mjs + circuits-3.mjs);
+  equivalent-circuits lab (4 stages w/ MNA check, linearization, Miller, challenge). Exam date unknown.
+- Modern Algebra (104134): 61 items (10 concepts, 23 flashcards, 28 MC), scripts/gen-algebra.mjs; group lab
+  (permutations, Z_n/U_n tables + cosets, Euclid, challenge) — math in app/src/labs/algebra.ts, tested headlessly.
+  Its lecture PDFs lose their Hebrew in pdftotext (formulas survive); exercise book 034 uses old Hebrew LaTeX
+  encoding (` = א, a = ב, … z = ת) and could be decoded.
 - Course materials downloaded (gitignored) for: modern-algebra, electronic-circuits, labor-law and past courses
   signals, semiconductors, digital-systems, probability, pde, complex-functions, circuit-theory, fourier.
 - Build only emits JSON from courses/ (never materials/).

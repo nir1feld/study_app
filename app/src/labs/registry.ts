@@ -3,6 +3,7 @@
 // get added here — the course screen just shows a button per listed lab.
 import type { CourseInfo } from '../types';
 import { equivalentLabHome } from './equivalentLab';
+import { groupLabHome } from './groupLab';
 
 export interface LabDef {
   id: string;
@@ -17,6 +18,12 @@ export const LABS: LabDef[] = [
     title: '🔌 מעבדת מעגלים שקולים',
     blurb: 'מטרנזיסטור לסכמת תמורה לאות קטן, צעד אחרי צעד — ובדיקה מספרית שהמעגל השקול באמת מתנהג אותו דבר.',
     open: equivalentLabHome,
+  },
+  {
+    id: 'group-lab',
+    title: '🔀 מעבדת חבורות',
+    blurb: 'תמורות, Z_n ו-U_n, קוסטים ואוקלידס — לגעת במשפטים של הקורס.',
+    open: groupLabHome,
   },
 ];
 

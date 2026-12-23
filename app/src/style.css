@@ -327,3 +327,31 @@ details .content { margin-top: 8px; }
 .controls > .btn { flex: 1; }
 .controls > span { white-space: nowrap; }
 .schematic { max-height: 46vh; }
+
+/* ---- group lab ---- */
+.controls-col { display: flex; flex-direction: column; gap: 8px; margin: 10px 0; }
+.inline-field { display: flex; align-items: center; gap: 8px; }
+.num-input.wide { flex: 1; min-width: 0; font-family: ui-monospace, monospace; }
+.seg { display: flex; gap: 6px; }
+.two-line, .trace { border-collapse: collapse; margin: 6px 0; font-variant-numeric: tabular-nums; }
+.two-line td { padding: 2px 8px; text-align: center; border-left: 1px solid var(--line, #8884); }
+.two-line tr:first-child td { border-bottom: 1px solid var(--line, #8884); color: var(--muted); }
+.trace td, .trace th { padding: 2px 6px; text-align: center; }
+.trace .strong { font-weight: 700; color: var(--accent); }
+.perm-facts { border: 1px solid var(--line, #8884); border-radius: 10px; padding: 8px 10px; margin: 8px 0; overflow-x: auto; }
+.perm-name { font-size: 1.1em; margin-bottom: 4px; }
+.cayley-box { overflow-x: auto; margin: 8px 0; }
+.cayley { border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; margin: 0 auto; }
+.cayley th, .cayley td { min-width: 24px; height: 24px; text-align: center; padding: 0 2px; }
+.cayley th { color: var(--muted); }
+.cayley th.pick { cursor: pointer; color: var(--accent); text-decoration: underline dotted; }
+.cayley th.pick.on { background: var(--accent); color: #fff; border-radius: 6px; text-decoration: none; }
+.cayley td.id { font-weight: 700; outline: 1px solid var(--muted); outline-offset: -2px; }
+.cayley .c0 { background: hsla(220, 80%, 60%, .30); }
+.cayley .c1 { background: hsla(30, 90%, 55%, .30); }
+.cayley .c2 { background: hsla(140, 60%, 45%, .30); }
+.cayley .c3 { background: hsla(330, 70%, 60%, .30); }
+.cayley .c4 { background: hsla(50, 90%, 50%, .30); }
+.cayley .c5 { background: hsla(270, 60%, 60%, .30); }
+.cayley .c6 { background: hsla(180, 60%, 45%, .30); }
+.cayley .c7 { background: hsla(0, 70%, 60%, .30); }
