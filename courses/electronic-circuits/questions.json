@@ -1,0 +1,794 @@
+{
+  "version": 1,
+  "questions": [
+    {
+      "course": "electronic-circuits",
+      "difficulty": 1,
+      "id": "ec-con-linearization",
+      "type": "concept",
+      "topic": "small-signal",
+      "source": {
+        "kind": "lecture",
+        "label": "הרצאה 5"
+      },
+      "title": "ליניאריזציה: למה מותר להחליף טרנזיסטור במודל ליניארי",
+      "body": "הטרנזיסטור לא ליניארי ($I_D=\\frac k2(V_{GS}-V_T)^2$ ברוויה), אבל אנחנו רוצים מגבר ליניארי (בלי עיוות).\nהפתרון: מטים את הטרנזיסטור לנקודת עבודה (DC — \"אות גדול\"), ומסתכלים רק על שינויים קטנים סביבה (AC — \"אות קטן\").\nלשינויים קטנים, טור טיילור מסדר ראשון מספיק: $i_d=\\frac{\\partial I_D}{\\partial V_{GS}}v_{gs}+\\frac{\\partial I_D}{\\partial V_{DS}}v_{ds}$.\nשתי הנגזרות הן בדיוק $g_m$ ו-$1/r_o$ — וזו סכמת התמורה.",
+      "intuition": "זה כמו להסתכל על כדור הארץ מקרוב: העקומה נראית ישרה. המשיק בנקודת העבודה הוא \"הקו הישר\" שמחליף את העקומה — והשיפוע שלו הוא $g_m$.\nהפרמטרים תלויים בנקודת העבודה! טרנזיסטור עם יותר זרם → $g_m$ גדול יותר.",
+      "example": "ברוויה: $i_D=\\frac k2(V_{ov}+v_{gs})^2=I_D+kV_{ov}v_{gs}+\\frac k2v_{gs}^2$.\nהאיבר הליניארי הוא $g_m v_{gs}$ עם $g_m=kV_{ov}$. האיבר הריבועי זניח כש-$v_{gs}\\ll2V_{ov}$ — זה \"תנאי האות הקטן\".\n(נסו את זה במעבדה: \"למה אות קטן?\")",
+      "links": [
+        {
+          "title": "All About Circuits – Small-Signal MOSFET Models",
+          "url": "https://www.allaboutcircuits.com/technical-articles/small-signal-mosfet-models-for-analog-ic-design/"
+        },
+        {
+          "title": "MIT 6.012 – Small-signal equivalent circuits",
+          "url": "https://web.mit.edu/6.012/FALL00/www/handouts/lec10.pdf"
+        }
+      ]
+    },
+    {
+      "course": "electronic-circuits",
+      "difficulty": 1,
+      "id": "ec-con-ss-model",
+      "type": "concept",
+      "topic": "small-signal",
+      "source": {
+        "kind": "summary",
+        "label": "דף נוסחאות סעיף 10"
+      },
+      "title": "סכמת התמורה של MOSFET",
+      "body": "לאות קטן הטרנזיסטור (ברוויה) מוחלף ב:\n• שער: נתק — לא נכנס זרם.\n• מקור זרם $g_m v_{gs}$ מהשפך למקור.\n• $r_o$ במקביל, בין השפך למקור (אפקט קיצור התעלה).\n$$g_m=k(V_{GS}-V_T)=\\sqrt{2kI_{DS}}=\\frac{2I_{DS}}{V_{GS}-V_T}\\qquad r_o=\\frac1{\\lambda I_{DS}}$$",
+      "intuition": "$g_m$ = \"כמה זרם מקבלים על כל וולט בשער\" — הטרנזיסטור הוא ממיר מתח→זרם (טרנס-מוליכות).\n$r_o$ = כמה הזרם בכל זאת תלוי ב-$V_{DS}$. מקור זרם אידאלי = $r_o=\\infty$ ($\\lambda=0$).\nההגבר המקסימלי שטרנזיסטור יחיד יכול לתת הוא בערך $g_m r_o$ (\"ההגבר הפנימי\").",
+      "example": "$I_{DS}=0.5\\,mA$, $V_{ov}=0.5\\,V$, $\\lambda=0.04\\,V^{-1}$:\n$g_m=\\frac{2\\cdot0.5m}{0.5}=2\\,mA/V$, $r_o=\\frac{1}{0.04\\cdot0.5m}=50\\,k\\Omega$, $g_m r_o=100$.",
+      "links": [
+        {
+          "title": "All About Circuits – Small-Signal MOSFET Models",
+          "url": "https://www.allaboutcircuits.com/technical-articles/small-signal-mosfet-models-for-analog-ic-design/"
+        },
+        {
+          "title": "MIT 6.012 – Small-signal equivalent circuits",
+          "url": "https://web.mit.edu/6.012/FALL00/www/handouts/lec10.pdf"
+        }
+      ]
+    },
+    {
+      "course": "electronic-circuits",
+      "difficulty": 1,
+      "id": "ec-con-rin-rout",
+      "type": "concept",
+      "topic": "small-signal",
+      "source": {
+        "kind": "lecture",
+        "label": "הרצאה 5"
+      },
+      "title": "איך מחשבים $R_{in}$, $R_{out}$ והגבר (כללי האצבע מהרצאה 5)",
+      "body": "$R_{in}$: מכניסים מקור בדיקה אידאלי $v_t$ בכניסה, מעמיסים את היציאה בעומס האידאלי, ומחשבים $R_{in}=v_t/i_t$.\n$R_{out}$: מכניסים $v_t$ ביציאה ומאפסים את מקור הכניסה (מקור מתח → קצר), ומחשבים $R_{out}=v_t/i_t$.\nהגבר לא מועמס: מקור אידאלי בכניסה, עומס אידאלי ביציאה (נתק ליציאת מתח, קצר ליציאת זרם), $A=\\frac{out}{in}$.",
+      "intuition": "למה לאפס את הכניסה ב-$R_{out}$? כי שואלים \"מה רואה העומס כשמסתכלים לתוך היציאה\" — המגבר בלי אות. מקורות תלויים ($g_m v_{gs}$) לא מאפסים! הם ממשיכים להגיב ל-$v_t$, וזה בדיוק מה שנותן תוצאות כמו $1/g_m$.",
+      "example": "עוקב מקור: מקצרים את $v_{in}$, מזינים $v_t$ במקור. אז $v_{gs}=-v_t$ ומקור הזרם מושך $g_m v_t$ מהצומת — בדיוק כמו נגד של $1/g_m$. לכן $R_{out}=\\frac1{g_m}\\|r_o\\|R_S$.",
+      "links": [
+        {
+          "title": "MIT 6.012 – Small-signal equivalent circuits",
+          "url": "https://web.mit.edu/6.012/FALL00/www/handouts/lec10.pdf"
+        }
+      ]
+    },
+    {
+      "course": "electronic-circuits",
+      "difficulty": 1,
+      "id": "ec-con-amp-types",
+      "type": "concept",
+      "topic": "small-signal",
+      "source": {
+        "kind": "lecture",
+        "label": "הרצאה 5"
+      },
+      "title": "ארבעה סוגי מגברים — ומה רוצים מ-$r_{in}$ ו-$r_{out}$",
+      "body": "אות חשמלי הוא מתח או זרם, ולכן יש 4 סוגי מגברים:\n• מגבר מתח (V→V): רוצים $r_{in}$ גבוה ו-$r_{out}$ נמוך.\n• מגבר זרם (I→I): רוצים $r_{in}$ נמוך ו-$r_{out}$ גבוה.\n• טרנס-אימפדנס (I→V): $r_{in}$ נמוך, $r_{out}$ נמוך.\n• טרנס-אדמיטנס (V→I): $r_{in}$ גבוה, $r_{out}$ גבוה.",
+      "intuition": "הכלל: בכניסה רוצים \"לתפוס\" את כל האות — מתח נתפס במלואו על התנגדות גבוהה (מחלק מתח), זרם נכנס במלואו להתנגדות נמוכה (מחלק זרם). ביציאה אותו דבר: מקור מתח טוב = התנגדות פנימית נמוכה, מקור זרם טוב = התנגדות פנימית גבוהה.",
+      "example": "בהרצאה: מגבר לתקשורת אופטית — פוטודיודה נותנת זרם, צריך מתח ⇒ טרנס-אימפדנס, עם $r_{in}$ נמוך כדי שכל זרם הדיודה ייכנס למגבר ולא יתבזבז על ההתנגדות הפרזיטית שלה.",
+      "links": []
+    },
+    {
+      "course": "electronic-circuits",
+      "difficulty": 1,
+      "id": "ec-con-stages",
+      "type": "concept",
+      "topic": "amp-stages",
+      "source": {
+        "kind": "summary",
+        "label": "דף נוסחאות סעיף 11"
+      },
+      "title": "ארבע הדרגות הבסיסיות במבט אחד",
+      "body": "• CS (מקור משותף): $A_v=-g_m(R_D\\|r_o)$ — הגבר גבוה, מהפך, $R_{in}=\\infty$.\n• CS עם $R_S$: $A_v\\approx-\\frac{g_m R_D}{1+g_m R_S}$ — הגבר קטן יותר אבל יציב וליניארי; $R_{out}$ גדל מאוד.\n• CD (עוקב מקור): $A_v<1$, $R_{out}\\approx1/g_m$ — buffer.\n• CG (שער משותף): $A_v\\approx g_m R_D$ לא מהפך, $R_{in}\\approx1/g_m$ — כניסה נמוכה.",
+      "intuition": "שאלו תמיד: איפה הכניסה, איפה היציאה, ומי מקובע לאדמת AC?\nשער = כניסה \"קרה\" (∞). מקור = נקודה עם התנגדות $\\approx1/g_m$. שפך = נקודה עם התנגדות גבוהה ($r_o$ ומעלה).",
+      "example": "שרשור: CS ואחריו CD — ה-CS נותן הגבר, ה-CD נותן $R_{out}$ נמוכה כדי שהעומס לא \"יאכל\" את ההגבר. במעבדת המעגלים השקולים אפשר לראות כל דרגה הופכת ל-$R_{in}$, $A_v$, $R_{out}$.",
+      "links": [
+        {
+          "title": "All About Circuits – Small-Signal MOSFET Models",
+          "url": "https://www.allaboutcircuits.com/technical-articles/small-signal-mosfet-models-for-analog-ic-design/"
+        }
+      ]
+    },
+    {
+      "course": "electronic-circuits",
+      "difficulty": 1,
+      "id": "ec-con-miller",
+      "type": "concept",
+      "topic": "freq-response",
+      "source": {
+        "kind": "summary",
+        "label": "דף נוסחאות סעיף 13"
+      },
+      "title": "משפט מילר",
+      "body": "עכבה $Z_{12}$ בין הכניסה ליציאה של מגבר עם הגבר $A_v$ שקולה לשתי עכבות לאדמה:\n$$Z_1=\\frac{Z_{12}}{1-A_v}\\qquad Z_2=\\frac{Z_{12}}{1-\\frac1{A_v}}$$\nלקבל: $C_1=C_{12}(1-A_v)$ בכניסה.",
+      "intuition": "המתח על הקבל הוא $v_1-A_vv_1=v_1(1-A_v)$. במגבר מהפך עם $A_v=-20$ זה פי 21 מהמתח בכניסה — אז הכניסה \"רואה\" קבל גדול פי 21. לכן $C_{gd}$ הקטן של הטרנזיסטור הוא מה שהורג את רוחב הסרט של מגבר CS.",
+      "example": "$C_{gd}=1\\,pF$, $A_v=-20$ ⇒ $C_1=21\\,pF$. עם התנגדות מקור $10\\,k\\Omega$: קוטב ב-$\\frac1{2\\pi\\cdot10k\\cdot21p}\\approx760\\,kHz$ במקום $16\\,MHz$.",
+      "links": [
+        {
+          "title": "Hackaday – Understanding the Miller Effect",
+          "url": "https://hackaday.com/2025/02/13/understanding-the-miller-effect"
+        },
+        {
+          "title": "Wikipedia – Miller theorem",
+          "url": "https://en.wikipedia.org/wiki/Miller_theorem"
+        }
+      ]
+    },
+    {
+      "course": "electronic-circuits",
+      "difficulty": 1,
+      "id": "ec-fc-gm",
+      "type": "flashcard",
+      "topic": "small-signal",
+      "source": {
+        "kind": "summary",
+        "label": "דף נוסחאות סעיף 10"
+      },
+      "front": "הגדרת $g_m$ ושלושת הביטויים שלו",
+      "back": "$$g_m\\triangleq\\frac{\\partial i_D}{\\partial v_{GS}}=k(V_{GS}-V_T)=\\sqrt{2kI_{DS}}=\\frac{2I_{DS}}{V_{GS}-V_T}$$"
+    },
+    {
+      "course": "electronic-circuits",
+      "difficulty": 1,
+      "id": "ec-fc-ro",
+      "type": "flashcard",
+      "topic": "small-signal",
+      "source": {
+        "kind": "summary",
+        "label": "דף נוסחאות סעיף 10"
+      },
+      "front": "הגדרת $r_o$",
+      "back": "$$r_o\\triangleq\\left(\\frac{\\partial I_d}{\\partial V_{ds}}\\right)^{-1}=\\frac1{\\lambda I_{DS}}$$\nנובע מאפקט קיצור התעלה: $I_D^{real}=I_D^{ideal}(1+\\lambda|V_{DS}|)$."
+    },
+    {
+      "course": "electronic-circuits",
+      "difficulty": 1,
+      "id": "ec-fc-sat",
+      "type": "flashcard",
+      "topic": "small-signal",
+      "source": {
+        "kind": "summary",
+        "label": "דף נוסחאות סעיף 2"
+      },
+      "front": "תנאי רוויה וזרם ב-NMOS",
+      "back": "רוויה: $V_{GS}-V_T\\le V_{DS}$ (וכמובן $V_{GS}>V_T$).\n$$I_D=\\frac k2(V_{GS}-V_T)^2$$\n(אוהמי: $I_D=\\frac k2[2(V_{GS}-V_T)V_{DS}-V_{DS}^2]$)"
+    },
+    {
+      "course": "electronic-circuits",
+      "difficulty": 1,
+      "id": "ec-fc-cs",
+      "type": "flashcard",
+      "topic": "amp-stages",
+      "source": {
+        "kind": "summary",
+        "label": "דף נוסחאות סעיף 11"
+      },
+      "front": "CS: $A_v$, $R_{in}$, $R_{out}$",
+      "back": "$A_v=-g_m(R_D\\|r_o)$ (עם $\\lambda=0$: $-g_mR_D$)\n$R_{in}=\\infty$\n$R_{out}=R_D\\|r_o$"
+    },
+    {
+      "course": "electronic-circuits",
+      "difficulty": 2,
+      "id": "ec-fc-csd",
+      "type": "flashcard",
+      "topic": "amp-stages",
+      "source": {
+        "kind": "summary",
+        "label": "דף נוסחאות סעיף 11"
+      },
+      "front": "CS מנוון ($R_S$): $A_v$ ו-$R_{out}$",
+      "back": "$$A_v=-\\frac{g_mr_oR_D}{R_D+r_o+R_S+g_mr_oR_S}\\ \\overset{\\lambda=0}{=}\\ -\\frac{g_mR_D}{1+g_mR_S}$$\n$R_{out}=R_D\\|(r_o+R_S+g_mr_oR_S)$, $R_{in}=\\infty$"
+    },
+    {
+      "course": "electronic-circuits",
+      "difficulty": 1,
+      "id": "ec-fc-cd",
+      "type": "flashcard",
+      "topic": "amp-stages",
+      "source": {
+        "kind": "summary",
+        "label": "דף נוסחאות סעיף 11"
+      },
+      "front": "CD (עוקב מקור): $A_v$ ו-$R_{out}$",
+      "back": "$$A_v=\\frac{g_m(R_S\\|r_o)}{1+g_m(R_S\\|r_o)}$$\n$R_{out}=\\frac1{g_m}\\|r_o\\|R_S$, $R_{in}=\\infty$"
+    },
+    {
+      "course": "electronic-circuits",
+      "difficulty": 2,
+      "id": "ec-fc-cg",
+      "type": "flashcard",
+      "topic": "amp-stages",
+      "source": {
+        "kind": "summary",
+        "label": "דף נוסחאות סעיף 11"
+      },
+      "front": "CG: $A_v$, $R_{in}$, $R_{out}$",
+      "back": "$A_v=\\frac{R_D}{R_D+r_o}(1+g_mr_o)$ (עם $\\lambda=0$: $g_mR_D$)\n$R_{in}=\\frac{r_o+R_D}{1+g_mr_o}$ (≈$1/g_m$)\n$R_{out}=R_D\\|r_o$"
+    },
+    {
+      "course": "electronic-circuits",
+      "difficulty": 1,
+      "id": "ec-fc-miller",
+      "type": "flashcard",
+      "topic": "freq-response",
+      "source": {
+        "kind": "summary",
+        "label": "דף נוסחאות סעיף 13"
+      },
+      "front": "משפט מילר — $Z_1$ ו-$Z_2$",
+      "back": "$$Z_1=\\frac{Z_{12}}{1-A_v}\\qquad Z_2=\\frac{Z_{12}}{1-\\frac1{A_v}}$$"
+    },
+    {
+      "course": "electronic-circuits",
+      "difficulty": 1,
+      "id": "ec-fc-zvtc",
+      "type": "flashcard",
+      "topic": "freq-response",
+      "source": {
+        "kind": "summary",
+        "label": "דף נוסחאות סעיף 14"
+      },
+      "front": "שיטת ZVTC — רוחב הסרט",
+      "back": "$$BW=\\frac1{\\sum_i R_{th,i}C_i}$$\nלכל קבל: מאפסים את כל הקבלים האחרים (נתק), מחשבים את ההתנגדות שהוא \"רואה\" $R_{th,i}$, ומסכמים את קבועי הזמן."
+    },
+    {
+      "course": "electronic-circuits",
+      "difficulty": 2,
+      "id": "ec-fc-pm",
+      "type": "flashcard",
+      "topic": "feedback",
+      "source": {
+        "kind": "summary",
+        "label": "דף נוסחאות סעיף 15"
+      },
+      "front": "Phase Margin ו-Gain Margin",
+      "back": "$PM=\\angle AB(\\omega_0)\\big|_{|AB(\\omega_0)|=1}-(-180^\\circ)$\n$GM=\\frac1{|AB(\\omega_0)|}\\Big|_{\\angle AB(\\omega_0)=-180^\\circ}$, $GM_{dB}=-20\\log_{10}|AB(\\omega_0)|$\nוהגבר החוג בשיטת RR: $AB=-\\frac{V_{return}}{V_t}$"
+    },
+    {
+      "course": "electronic-circuits",
+      "difficulty": 1,
+      "id": "ec-fc-diff",
+      "type": "flashcard",
+      "topic": "diff-amp",
+      "source": {
+        "kind": "summary",
+        "label": "דף נוסחאות סעיף 12"
+      },
+      "front": "מגבר דיפרנציאלי: $A_d$, $A_{cm}$, CMRR",
+      "back": "$v_{in,d}=v_{in1}-v_{in2}$, $v_{in,cm}=\\frac{v_{in1}+v_{in2}}2$\n$A_d=\\frac{v_{out}}{v_{in,d}}\\big|_{v_{cm}=0}$, $A_{cm}=\\frac{v_{out}}{v_{in,cm}}\\big|_{v_d=0}$\n$$CMRR=20\\log_{10}\\left|\\frac{A_d}{A_{CM}}\\right|$$"
+    },
+    {
+      "course": "electronic-circuits",
+      "difficulty": 1,
+      "id": "ec-fc-dyn-power",
+      "type": "flashcard",
+      "topic": "delay-power",
+      "source": {
+        "kind": "summary",
+        "label": "דף נוסחאות סעיף 8"
+      },
+      "front": "הספק דינאמי",
+      "back": "$$P_{dyn}=\\alpha\\cdot f_{CLK}\\cdot C\\cdot\\Delta V_C\\cdot V_{DD}$$\n$\\alpha$ = פקטור פעילות (כמה מהזמן הצומת מתחלף)."
+    },
+    {
+      "course": "electronic-circuits",
+      "difficulty": 1,
+      "id": "ec-fc-cap-time",
+      "type": "flashcard",
+      "topic": "delay-power",
+      "source": {
+        "kind": "summary",
+        "label": "דף נוסחאות סעיף 7"
+      },
+      "front": "זמן טעינה/פריקה מקורב של קבל דרך טרנזיסטור",
+      "back": "$$\\Delta t=\\frac{C\\cdot\\Delta V_C}{I_{avg}}$$"
+    },
+    {
+      "course": "electronic-circuits",
+      "difficulty": 1,
+      "id": "ec-fc-vtc",
+      "type": "flashcard",
+      "topic": "vtc",
+      "source": {
+        "kind": "summary",
+        "label": "דף נוסחאות סעיף 6"
+      },
+      "front": "הגדרות האופיין הסטטי: $V_{OH}$, $V_{OL}$, $V_M$, שולי רעש",
+      "back": "$V_{OH}=V_{out}(V_{in}=V_{OL})$, $V_{OL}=V_{out}(V_{in}=V_{OH})$\n$V_M=V_{out}(V_{in}=V_M)$\n$NR_H=V_{OH}-V_M$, $NR_L=V_M-V_{OL}$"
+    },
+    {
+      "course": "electronic-circuits",
+      "difficulty": 2,
+      "id": "ec-fc-le",
+      "type": "flashcard",
+      "topic": "logical-effort",
+      "source": {
+        "kind": "summary",
+        "label": "דף נוסחאות סעיף 9"
+      },
+      "front": "מאמץ לוגי: $g$, $h$, $f$, והשהיית מסלול מינימלית",
+      "back": "$g_i=\\frac{R_iC_i}{R_{inv}C_{inv}}$, $h_i=\\frac{C_{out,i}}{C_{in,i}}$, $f_i=g_ih_i$, $d=f_i+p_i$\nמסלול: $F=GH=\\prod f_i$, $D=D_F+P$\n$D_F=\\sum f_i$ מינימלי כש-$\\hat f=F^{1/N}$ (כל הדרגות עם אותו מאמץ)."
+    },
+    {
+      "course": "electronic-circuits",
+      "difficulty": 1,
+      "id": "ec-fc-quant",
+      "type": "flashcard",
+      "topic": "switched-cap",
+      "source": {
+        "kind": "summary",
+        "label": "דף נוסחאות סעיף 18"
+      },
+      "front": "רעש קוונטיזציה: SNR של ממיר N ביטים",
+      "back": "$$SNR=6.02N+1.76\\,[dB]\\qquad v_{qn}=\\frac{V_{LSB}}{\\sqrt{12}}$$"
+    },
+    {
+      "course": "electronic-circuits",
+      "difficulty": 2,
+      "id": "ec-fc-thermal",
+      "type": "flashcard",
+      "topic": "noise",
+      "source": {
+        "kind": "summary",
+        "label": "דף נוסחאות סעיף 17"
+      },
+      "front": "רעש תרמי בנגד ובטרנזיסטור",
+      "back": "נגד: $S_v(f)=4kTR$, $S_i(f)=\\frac{4kT}R$\nטרנזיסטור: $S_v(f)=\\frac{4kT}{g_m}$, $S_i(f)=4kTg_m$\nתמסורת: $S_{out}(f)=S_x(f)\\,|H(f)|^2$"
+    },
+    {
+      "course": "electronic-circuits",
+      "difficulty": 1,
+      "id": "ec-mc-ac-ground",
+      "type": "multiple-choice",
+      "topic": "small-signal",
+      "source": {
+        "kind": "lecture",
+        "label": "הרצאה 5"
+      },
+      "prompt": "בניתוח לאות קטן, מה עושים עם מקור מתח DC קבוע ועם מקור זרם DC קבוע?",
+      "choices": [
+        {
+          "text": "מקור מתח → קצר (אדמת AC), מקור זרם → נתק",
+          "correct": true
+        },
+        {
+          "text": "מקור מתח → נתק, מקור זרם → קצר",
+          "correct": false,
+          "explanation": "הפוך: מתח קבוע = אין שינוי מתח = קצר לאות; זרם קבוע = אין שינוי זרם = נתק."
+        },
+        {
+          "text": "משאירים אותם כמו שהם",
+          "correct": false,
+          "explanation": "האות הקטן הוא רק השינוי סביב נקודת העבודה; למקור קבוע אין שינוי."
+        },
+        {
+          "text": "מחליפים במקור תלוי $g_m v$",
+          "correct": false,
+          "explanation": "רק הטרנזיסטור מוחלף במקור תלוי."
+        }
+      ],
+      "multiSelect": false
+    },
+    {
+      "course": "electronic-circuits",
+      "difficulty": 2,
+      "id": "ec-mc-gm-current",
+      "type": "multiple-choice",
+      "topic": "small-signal",
+      "source": {
+        "kind": "summary",
+        "label": "דף נוסחאות סעיף 10"
+      },
+      "prompt": "מגדילים פי 4 את זרם ההטיה $I_{DS}$ של טרנזיסטור ברוויה (אותו $k$). מה קורה ל-$g_m$?",
+      "choices": [
+        {
+          "text": "גדל פי 2",
+          "correct": true,
+          "explanation": "$g_m=\\sqrt{2kI_{DS}}$ ⇒ שורש של 4 הוא 2."
+        },
+        {
+          "text": "גדל פי 4",
+          "correct": false,
+          "explanation": "זה היה נכון אם $V_{ov}$ היה קבוע ($g_m=2I/V_{ov}$), אבל עם $k$ קבוע $V_{ov}$ גדל פי 2."
+        },
+        {
+          "text": "לא משתנה",
+          "correct": false
+        },
+        {
+          "text": "קטן פי 2",
+          "correct": false
+        }
+      ],
+      "multiSelect": false
+    },
+    {
+      "course": "electronic-circuits",
+      "difficulty": 3,
+      "id": "ec-mc-ro-current",
+      "type": "multiple-choice",
+      "topic": "small-signal",
+      "source": {
+        "kind": "summary",
+        "label": "דף נוסחאות סעיף 10"
+      },
+      "prompt": "מגדילים פי 2 את $I_{DS}$ (אותו $\\lambda$). מה קורה ל-$r_o$ ולהגבר הפנימי $g_m r_o$ (באותו $k$)?",
+      "choices": [
+        {
+          "text": "$r_o$ קטן פי 2, $g_mr_o$ קטן פי $\\sqrt2$",
+          "correct": true,
+          "explanation": "$r_o=\\frac1{\\lambda I}$ ⇒ חצי. $g_m\\propto\\sqrt I$ ⇒ פי $\\sqrt2$. המכפלה $\\propto\\frac1{\\sqrt I}$."
+        },
+        {
+          "text": "$r_o$ גדל פי 2, $g_mr_o$ גדל",
+          "correct": false
+        },
+        {
+          "text": "$r_o$ קטן פי 2, $g_mr_o$ לא משתנה",
+          "correct": false,
+          "explanation": "$g_m$ גדל רק פי $\\sqrt2$, לא פי 2 (כש-$k$ קבוע)."
+        },
+        {
+          "text": "שניהם לא משתנים",
+          "correct": false
+        }
+      ],
+      "multiSelect": false
+    },
+    {
+      "course": "electronic-circuits",
+      "difficulty": 1,
+      "id": "ec-mc-which-stage-buffer",
+      "type": "multiple-choice",
+      "topic": "amp-stages",
+      "source": {
+        "kind": "summary",
+        "label": "דף נוסחאות סעיף 11"
+      },
+      "prompt": "צריך לחבר מקור אות עם התנגדות פנימית גבוהה לעומס של $100\\,\\Omega$ בלי לאבד את רוב המתח. איזו דרגה מתאימה כ-buffer?",
+      "choices": [
+        {
+          "text": "CD (עוקב מקור)",
+          "correct": true,
+          "explanation": "$R_{in}=\\infty$ (לא מעמיס את המקור) ו-$R_{out}\\approx1/g_m$ נמוכה (מניע עומס כבד), עם הגבר ≈1."
+        },
+        {
+          "text": "CS",
+          "correct": false,
+          "explanation": "$R_{out}=R_D\\|r_o$ גבוהה — עומס של $100\\,\\Omega$ יפיל את ההגבר."
+        },
+        {
+          "text": "CG",
+          "correct": false,
+          "explanation": "$R_{in}\\approx1/g_m$ נמוכה — תעמיס את המקור."
+        },
+        {
+          "text": "CS עם ניוון",
+          "correct": false,
+          "explanation": "ההתנגדות ביציאה עוד יותר גבוהה."
+        }
+      ],
+      "multiSelect": false
+    },
+    {
+      "course": "electronic-circuits",
+      "difficulty": 1,
+      "id": "ec-mc-cg-rin",
+      "type": "multiple-choice",
+      "topic": "amp-stages",
+      "source": {
+        "kind": "summary",
+        "label": "דף נוסחאות סעיף 11"
+      },
+      "prompt": "בדרגת CG עם $\\lambda=0$, מה $R_{in}$?",
+      "choices": [
+        {
+          "text": "$1/g_m$",
+          "correct": true
+        },
+        {
+          "text": "$\\infty$",
+          "correct": false,
+          "explanation": "הכניסה היא במקור, לא בשער — זרם נכנס."
+        },
+        {
+          "text": "$R_D$",
+          "correct": false
+        },
+        {
+          "text": "$R_D\\|r_o$",
+          "correct": false,
+          "explanation": "זה $R_{out}$."
+        }
+      ],
+      "multiSelect": false
+    },
+    {
+      "course": "electronic-circuits",
+      "difficulty": 1,
+      "id": "ec-mc-rout-method",
+      "type": "multiple-choice",
+      "topic": "small-signal",
+      "source": {
+        "kind": "lecture",
+        "label": "הרצאה 5"
+      },
+      "prompt": "כשמחשבים $R_{out}$ של מגבר בשיטת מקור בדיקה, מה מהבאים נכון?",
+      "choices": [
+        {
+          "text": "מאפסים את מקור הכניסה הבלתי תלוי",
+          "correct": true
+        },
+        {
+          "text": "משאירים את המקורות התלויים (כמו $g_mv_{gs}$) פעילים",
+          "correct": true,
+          "explanation": "מקור תלוי מגיב למתחים במעגל — הוא חלק מההתנהגות של המגבר."
+        },
+        {
+          "text": "מאפסים גם את $g_mv_{gs}$",
+          "correct": false,
+          "explanation": "אסור! בעוקב מקור למשל, $g_mv_{gs}$ הוא בדיוק מה שנותן את ה-$1/g_m$."
+        },
+        {
+          "text": "$R_{out}=v_t/i_t$ כש-$v_t$ מוזן ביציאה",
+          "correct": true
+        }
+      ],
+      "multiSelect": true
+    },
+    {
+      "course": "electronic-circuits",
+      "difficulty": 1,
+      "id": "ec-mc-amp-type",
+      "type": "multiple-choice",
+      "topic": "small-signal",
+      "source": {
+        "kind": "lecture",
+        "label": "הרצאה 5"
+      },
+      "prompt": "מגבר טרנס-אימפדנס (כניסת זרם, יציאת מתח). מה רוצים?",
+      "choices": [
+        {
+          "text": "$r_{in}$ נמוך, $r_{out}$ נמוך",
+          "correct": true,
+          "explanation": "כניסת זרם ⇒ שכל הזרם ייכנס (נמוך). יציאת מתח ⇒ מקור מתח טוב (נמוך)."
+        },
+        {
+          "text": "$r_{in}$ גבוה, $r_{out}$ נמוך",
+          "correct": false,
+          "explanation": "זה מגבר מתח."
+        },
+        {
+          "text": "$r_{in}$ נמוך, $r_{out}$ גבוה",
+          "correct": false,
+          "explanation": "זה מגבר זרם."
+        },
+        {
+          "text": "$r_{in}$ גבוה, $r_{out}$ גבוה",
+          "correct": false,
+          "explanation": "זה טרנס-אדמיטנס."
+        }
+      ],
+      "multiSelect": false
+    },
+    {
+      "course": "electronic-circuits",
+      "difficulty": 2,
+      "id": "ec-mc-miller-cap",
+      "type": "multiple-choice",
+      "topic": "freq-response",
+      "source": {
+        "kind": "summary",
+        "label": "דף נוסחאות סעיף 13"
+      },
+      "prompt": "קבל $C_{gd}=2\\,pF$ מחובר בין הכניסה ליציאה של מגבר עם $A_v=-9$. מה הקיבול השקול בכניסה לפי מילר?",
+      "choices": [
+        {
+          "text": "20 pF",
+          "correct": true,
+          "explanation": "$C_1=C(1-A_v)=2p\\cdot10$."
+        },
+        {
+          "text": "18 pF",
+          "correct": false,
+          "explanation": "$1-A_v=1-(-9)=10$, לא 9."
+        },
+        {
+          "text": "16 pF",
+          "correct": false
+        },
+        {
+          "text": "2.2 pF",
+          "correct": false,
+          "explanation": "זה בערך $C_2=C(1-1/A_v)$ — הקיבול ביציאה."
+        }
+      ],
+      "multiSelect": false
+    },
+    {
+      "course": "electronic-circuits",
+      "difficulty": 1,
+      "id": "ec-mc-degeneration",
+      "type": "multiple-choice",
+      "topic": "amp-stages",
+      "source": {
+        "kind": "summary",
+        "label": "דף נוסחאות סעיף 11"
+      },
+      "prompt": "מוסיפים $R_S$ לדרגת CS ($\\lambda=0$). מה נכון?",
+      "choices": [
+        {
+          "text": "ההגבר קטן פי $1+g_mR_S$",
+          "correct": true
+        },
+        {
+          "text": "כש-$g_mR_S\\gg1$, $A_v\\approx-R_D/R_S$ — כמעט לא תלוי בטרנזיסטור",
+          "correct": true
+        },
+        {
+          "text": "$R_{in}$ יורד",
+          "correct": false,
+          "explanation": "הכניסה בשער ⇒ $R_{in}=\\infty$ בכל מקרה."
+        },
+        {
+          "text": "זה משוב חיובי",
+          "correct": false,
+          "explanation": "משוב שלילי: $v_s$ עולה ומקטין את $v_{gs}$."
+        }
+      ],
+      "multiSelect": true
+    },
+    {
+      "course": "electronic-circuits",
+      "difficulty": 1,
+      "id": "ec-mc-cmrr",
+      "type": "multiple-choice",
+      "topic": "diff-amp",
+      "source": {
+        "kind": "summary",
+        "label": "דף נוסחאות סעיף 12"
+      },
+      "prompt": "$A_d=100$, $A_{cm}=0.1$. מה ה-CMRR?",
+      "choices": [
+        {
+          "text": "60 dB",
+          "correct": true,
+          "explanation": "$20\\log_{10}(1000)=60$."
+        },
+        {
+          "text": "30 dB",
+          "correct": false,
+          "explanation": "זה $10\\log$ — ל-CMRR מגדירים $20\\log$."
+        },
+        {
+          "text": "1000 dB",
+          "correct": false
+        },
+        {
+          "text": "40 dB",
+          "correct": false
+        }
+      ],
+      "multiSelect": false
+    },
+    {
+      "course": "electronic-circuits",
+      "difficulty": 1,
+      "id": "ec-mc-quant-snr",
+      "type": "multiple-choice",
+      "topic": "switched-cap",
+      "source": {
+        "kind": "summary",
+        "label": "דף נוסחאות סעיף 18"
+      },
+      "prompt": "ADC של 10 ביטים, רק רעש קוונטיזציה. ה-SNR המקסימלי בערך:",
+      "choices": [
+        {
+          "text": "62 dB",
+          "correct": true,
+          "explanation": "$6.02\\cdot10+1.76=61.96$."
+        },
+        {
+          "text": "60 dB",
+          "correct": false
+        },
+        {
+          "text": "20 dB",
+          "correct": false
+        },
+        {
+          "text": "102 dB",
+          "correct": false
+        }
+      ],
+      "multiSelect": false
+    },
+    {
+      "course": "electronic-circuits",
+      "difficulty": 2,
+      "id": "ec-mc-le-optimal",
+      "type": "multiple-choice",
+      "topic": "logical-effort",
+      "source": {
+        "kind": "summary",
+        "label": "דף נוסחאות סעיף 9"
+      },
+      "prompt": "מסלול של 3 דרגות עם מאמץ מסלול $F=64$. מה המאמץ האופטימלי לדרגה, ומה $D_F$ המינימלי?",
+      "choices": [
+        {
+          "text": "$\\hat f=4$, $D_F=12$",
+          "correct": true,
+          "explanation": "$\\hat f=F^{1/N}=64^{1/3}=4$, $D_F=N\\hat f=12$."
+        },
+        {
+          "text": "$\\hat f=64/3$, $D_F=64$",
+          "correct": false
+        },
+        {
+          "text": "$\\hat f=8$, $D_F=24$",
+          "correct": false,
+          "explanation": "8 זה שורש ריבועי — צריך שורש שלישי (3 דרגות)."
+        },
+        {
+          "text": "$\\hat f=4$, $D_F=64$",
+          "correct": false,
+          "explanation": "$D_F$ הוא סכום המאמצים, לא מכפלה."
+        }
+      ],
+      "multiSelect": false
+    },
+    {
+      "course": "electronic-circuits",
+      "difficulty": 2,
+      "id": "ec-mc-dynpower",
+      "type": "multiple-choice",
+      "topic": "delay-power",
+      "source": {
+        "kind": "summary",
+        "label": "דף נוסחאות סעיף 8"
+      },
+      "prompt": "מורידים את $V_{DD}$ מ-1.2V ל-0.9V במעגל שבו הצמתים מתנדנדים rail-to-rail ($\\Delta V_C=V_{DD}$). פי כמה יורד ההספק הדינאמי (שאר הפרמטרים קבועים)?",
+      "choices": [
+        {
+          "text": "פי $\\approx1.78$",
+          "correct": true,
+          "explanation": "$P\\propto\\Delta V_C\\cdot V_{DD}=V_{DD}^2$: $(1.2/0.9)^2\\approx1.78$."
+        },
+        {
+          "text": "פי $1.33$",
+          "correct": false,
+          "explanation": "שוכח שגם $\\Delta V_C$ יורד."
+        },
+        {
+          "text": "לא משתנה",
+          "correct": false
+        },
+        {
+          "text": "פי $2.37$",
+          "correct": false
+        }
+      ],
+      "multiSelect": false
+    }
+  ]
+}

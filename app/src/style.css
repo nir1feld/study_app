@@ -260,3 +260,70 @@ details .content { margin-top: 8px; }
 .lg-active { background: #f59f00; }
 .lg-tree { background: var(--good); border-radius: 2px; height: 4px; }
 .lg-rejected { background: var(--bad); border-radius: 2px; height: 4px; }
+
+/* ---- math (KaTeX) ---- */
+.math { unicode-bidi: isolate; white-space: nowrap; }
+.math .katex { font-size: 1.05em; }
+.math-display { text-align: center; margin: 8px 0; overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
+.math-display .katex-display { margin: 0; }
+
+/* ---- course goal + home groups ---- */
+.goal { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 10px 14px; margin-bottom: 14px; }
+.goal summary { font-weight: 700; cursor: pointer; }
+.goal h3 { margin: 12px 0 4px; font-size: 1rem; }
+.goal ul, .goal ol { margin: 0; padding-inline-start: 22px; }
+.goal li { margin: 4px 0; }
+.card.past { opacity: 0.92; border-style: dashed; }
+.lab-btn { background: var(--good); }
+
+/* ---- topic summaries ---- */
+.concept { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 14px; margin: 10px 0; }
+.concept h3 { margin: 0 0 8px; font-size: 1.05rem; }
+.concept-part { border-radius: 10px; padding: 8px 10px; margin-top: 10px; }
+.concept-part.intuition { background: var(--warn-soft); }
+.concept-part.example { background: var(--accent-soft); }
+.concept-tag { font-weight: 700; font-size: 0.85rem; margin-bottom: 2px; }
+.concept-links { margin-top: 10px; }
+.concept-links a { color: var(--accent); }
+
+/* ---- schematics + equivalent-circuits lab ---- */
+.schematic-box, .plot-box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 6px; margin-bottom: 10px; }
+.schematic { display: block; width: 100%; height: auto; direction: ltr; }
+.sch-line { stroke: var(--text); stroke-width: 0.07; stroke-linecap: round; stroke-linejoin: round; }
+.sch-fill { fill: var(--text); }
+.sch-label { font-size: 0.45px; fill: var(--text); font-family: 'Cambria Math', 'Times New Roman', serif; font-style: italic; }
+.sch-label.small { font-size: 0.36px; }
+.sch-note { fill: var(--muted); font-style: normal; }
+.sch-varrow { stroke: var(--muted); stroke-width: 0.04; }
+.sch-hl .sch-line { stroke: var(--accent); stroke-width: 0.1; }
+.sch-hl .sch-fill, .sch-hl .sch-label { fill: var(--accent); }
+.stage-name { margin-top: 0; }
+.step-text h2 { margin: 6px 0; }
+.sliders { display: grid; gap: 8px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 10px 12px; margin: 10px 0; }
+.slider-row { display: grid; grid-template-columns: 6.5em 1fr 6.5em; align-items: center; gap: 8px; }
+.slider-row input[type=range] { width: 100%; }
+.slider-val { font-variant-numeric: tabular-nums; text-align: left; font-size: 0.9rem; }
+.check-row { display: flex; align-items: center; gap: 6px; }
+.num-input { font: inherit; padding: 6px 8px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--text); width: 100%; grid-column: span 2; }
+.res-table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+.res-table th, .res-table td { border-bottom: 1px solid var(--border); padding: 6px 4px; text-align: start; vertical-align: middle; }
+.res-table td[dir=ltr] { text-align: left; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.results-box { overflow-x: auto; }
+.controls { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 10px 0; }
+.ok-line { color: var(--good); }
+.bad-line { color: var(--bad); }
+
+/* ---- plots ---- */
+.plot { display: block; width: 100%; height: auto; direction: ltr; }
+.plot .axis { stroke: var(--muted); stroke-width: 1; }
+.plot .axis-label { fill: var(--muted); font-size: 10px; }
+.plot .curve { stroke: var(--accent); stroke-width: 2.2; fill: none; }
+.plot .tangent { stroke: #f08c00; stroke-width: 1.8; fill: none; stroke-dasharray: 5 3; }
+.plot .swing { fill: var(--accent-soft); }
+.plot .qpoint { fill: #f08c00; }
+.legend { display: flex; gap: 12px; justify-content: center; }
+.lg-curve { color: var(--accent); }
+.lg-tan { color: #f08c00; }
+.controls > .btn { flex: 1; }
+.controls > span { white-space: nowrap; }
+.schematic { max-height: 46vh; }

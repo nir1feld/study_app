@@ -16,13 +16,31 @@ export interface CourseInfo {
   id: string;            // must match the folder name
   name: string;          // display name, e.g. "אלגוריתמים 1"
   code?: string;         // e.g. "234247"
-  examDate?: string;     // ISO date "2026-12-08", used for a countdown
+  examDate?: string;     // ISO date "2026-12-08" (informational only; no countdown is shown)
   topics: { id: string; label: string }[];
+  /**
+   * "current": this semester — exam-oriented (quiz, timed exam) plus deepening.
+   * "past": a course already done — review mode (summaries + flashcards first, no exam pressure).
+   * Missing = "current".
+   */
+  status?: 'current' | 'past';
+  semester?: string;     // shown on the card, e.g. "חורף תשפ״ז"
+  /** What the course is for — shown at the top of the course screen. Supports $math$. */
+  goal?: CourseGoal;
+  /** Interactive labs, by id from app/src/labs/registry.ts, e.g. ["equivalent-circuits"]. */
+  labs?: string[];
   /** Optional algorithm lab (only for courses where it makes sense). */
   lab?: {
     algorithms: string[];    // ids from app/src/lab/algorithms.ts, e.g. ["bfs", "dijkstra"]
     presets?: LabPreset[];   // fixed example graphs from the course material
   };
+}
+
+/** "Why does this course exist?" — the end goal, in plain words. */
+export interface CourseGoal {
+  summary: string;        // 2–4 sentences: what you can do after the course
+  uses: string[];         // real-world uses ("every phone's radio front-end…")
+  storyline?: string[];   // how the topics build on each other, in order
 }
 
 /** A specific graph from the course to run an algorithm on. */
@@ -40,7 +58,7 @@ export interface QuestionBank {
   questions: Question[];
 }
 
-export type SourceKind = 'lecture' | 'tutorial' | 'homework' | 'summary' | 'other';
+export type SourceKind = 'lecture' | 'tutorial' | 'homework' | 'summary' | 'exam' | 'web' | 'other';
 
 export interface Source {
   kind: SourceKind; // used for filtering
@@ -88,6 +106,19 @@ export interface FlashcardQuestion extends QuestionBase {
   back: string;
 }
 
+/**
+ * A short topic explainer for reading (not graded): the idea, the intuition behind it,
+ * a worked example, and optional links to good tutorials on the web.
+ */
+export interface ConceptCard extends QuestionBase {
+  type: 'concept';
+  title: string;
+  body: string;            // the core idea (supports $math$)
+  intuition?: string;      // "think of it as…"
+  example?: string;        // a small worked example
+  links?: { title: string; url: string }[];
+}
+
 /** A proof with one step blanked out; pick the missing step. */
 export interface FillStepQuestion extends QuestionBase {
   type: 'fill-step';
@@ -127,7 +158,8 @@ export type Question =
   | FlashcardQuestion
   | FillStepQuestion
   | SpotMistakeQuestion
-  | ExamQuestion;
+  | ExamQuestion
+  | ConceptCard;
 
 export type QuestionType = Question['type'];
 

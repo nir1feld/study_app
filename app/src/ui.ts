@@ -1,4 +1,6 @@
 // Tiny helpers for building the DOM without a framework.
+import katex from 'katex';
+import 'katex/dist/katex.min.css';
 
 type Child = Node | string | number | null | undefined | false;
 type Props = Record<string, unknown>;
@@ -93,6 +95,40 @@ function trimRun(line: string, start: number, end: number): [number, number] {
   return [start, end];
 }
 
+// ---- math: $...$ in the content is rendered by KaTeX ----------------------------
+// The old flashcards guessed where math starts and ends inside Hebrew text, and often
+// guessed wrong. Now the data marks math explicitly: "ההגבר הוא $A_v=-g_m R_D$".
+// KaTeX turns it into real math (fractions, subscripts) inside <bdi dir="ltr">, so the
+// browser treats the whole formula as one LTR block in the RTL sentence.
+
+/** "$$...$$" alone on a line = centered display formula. */
+const DISPLAY_MATH = /^\s*\$\$(.+)\$\$\s*$/;
+/** Inline math: $...$ (a literal dollar sign can be written as \$). */
+const INLINE_MATH = /(?<!\\)\$(.+?)(?<!\\)\$/g;
+
+function mathNode(tex: string, display = false): HTMLElement {
+  const el = h(display ? 'div' : 'bdi', { dir: 'ltr', class: display ? 'math-display' : 'math' });
+  try {
+    katex.render(tex, el, { displayMode: display, throwOnError: false, output: 'html' });
+  } catch {
+    el.textContent = tex; // never lose content because of a typo in the TeX
+  }
+  return el;
+}
+
+/** One line: math segments go to KaTeX, the text between them to the bidi heuristic. */
+export function richInline(line: string): (Node | string)[] {
+  if (!line.includes('$')) return bidiInline(line);
+  const out: (Node | string)[] = [];
+  let last = 0;
+  for (const m of line.matchAll(INLINE_MATH)) {
+    out.push(...bidiInline(line.slice(last, m.index).replaceAll('\\$', '$')), mathNode(m[1]));
+    last = m.index! + m[0].length;
+  }
+  out.push(...bidiInline(line.slice(last).replaceAll('\\$', '$')));
+  return out;
+}
+
 /** One line of text as nodes with English/math runs isolated. */
 export function bidiInline(line: string): (Node | string)[] {
   if (!HEBREW.test(line)) return [line];
@@ -111,14 +147,24 @@ export function bidiInline(line: string): (Node | string)[] {
 }
 
 /** Direction for one line: RTL if it contains Hebrew, otherwise LTR. */
-export const lineDir = (line: string) => (HEBREW.test(line) ? 'rtl' : 'ltr');
+// (Math is ignored when deciding: a Hebrew sentence that starts with a formula is still RTL.)
+export const lineDir = (line: string) => (HEBREW.test(line.replace(INLINE_MATH, '')) ? 'rtl' : 'ltr');
 
 /** A block of content text: one element per line, each with its own direction. */
 export function text(content: string, cls = 'content') {
   return h('div', { class: cls },
-    ...content.split('\n').map((line) =>
-      line.trim() ? h('div', { dir: lineDir(line) }, ...bidiInline(line)) : h('div', { class: 'blank-line' })),
+    ...content.split('\n').map((line) => {
+      if (!line.trim()) return h('div', { class: 'blank-line' });
+      const display = DISPLAY_MATH.exec(line);
+      if (display) return mathNode(display[1], true);
+      return h('div', { dir: lineDir(line) }, ...richInline(line));
+    }),
   );
+}
+
+/** Short single-line text (choices, labels) with math support, no wrapper div per line. */
+export function inline(content: string): HTMLElement {
+  return h('span', { dir: lineDir(content) }, ...richInline(content));
 }
 
 export function shuffle<T>(arr: T[]): T[] {

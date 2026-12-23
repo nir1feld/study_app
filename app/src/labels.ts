@@ -6,6 +6,8 @@ export const SOURCE_LABELS: Record<SourceKind, string> = {
   tutorial: 'תרגולים',
   homework: 'שיעורי בית',
   summary: 'סיכום',
+  exam: 'מבחני עבר',
+  web: 'מקורות מהרשת',
   other: 'אחר',
 };
 
@@ -16,6 +18,7 @@ export const TYPE_LABELS: Record<QuestionType, string> = {
   'spot-mistake': 'מצא את הטעות',
   flashcard: 'כרטיסייה',
   exam: 'שאלת מבחן',
+  concept: 'סיכום נושא',
 };
 
 export function topicLabel(course: CourseInfo, topicId: string) {

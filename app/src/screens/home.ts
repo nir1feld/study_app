@@ -21,28 +21,22 @@ export function homeScreen(): HTMLElement {
   }
 
   function fill() {
+    const card = (c: CourseInfo) =>
+      h('button', { class: 'card' + (c.status === 'past' ? ' past' : ''), onclick: () => go(() => courseScreen(c)) },
+        h('div', { class: 'card-title' }, c.name),
+        h('div', { class: 'muted' }, [c.code, c.semester].filter(Boolean).join(' · ')),
+      );
+    const current = courses!.filter((c) => c.status !== 'past');
+    const past = courses!.filter((c) => c.status === 'past');
     list.replaceChildren(
-      ...courses!.map((c) =>
-        h('button', { class: 'card', onclick: () => go(() => courseScreen(c)) },
-          h('div', { class: 'card-title' }, c.name),
-          h('div', { class: 'muted' }, [c.code, examCountdown(c.examDate)].filter(Boolean).join(' · ')),
-        ),
-      ),
+      h('h2', null, 'הסמסטר'), ...current.map(card),
+      past.length ? h('h2', null, 'חזרה על קורסים קודמים') : '',
+      ...past.map(card),
     );
   }
   return el;
 }
 
-function examCountdown(examDate?: string): string {
-  if (!examDate) return '';
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
-  const days = Math.round((new Date(examDate + 'T00:00:00').getTime() - today.getTime()) / 86_400_000);
-  if (days > 1) return `עוד ${days} ימים למבחן`;
-  if (days === 1) return 'המבחן מחר!';
-  if (days === 0) return 'המבחן היום — בהצלחה!';
-  return '';
-}
 
 function backupSection() {
   const fileInput = h('input', { type: 'file', accept: 'application/json,.json', hidden: true, onchange: async () => {

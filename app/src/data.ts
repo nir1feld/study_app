@@ -12,7 +12,7 @@ export async function loadCourses(): Promise<CourseInfo[]> {
   return Promise.all(index.courses.map((id) => getJson<CourseInfo>(`${id}/course.json`)));
 }
 
-const KNOWN_TYPES = new Set(['multiple-choice', 'which-algorithm', 'flashcard', 'fill-step', 'spot-mistake', 'exam']);
+const KNOWN_TYPES = new Set(['multiple-choice', 'which-algorithm', 'flashcard', 'fill-step', 'spot-mistake', 'exam', 'concept']);
 
 export async function loadQuestions(courseId: string): Promise<Question[]> {
   const bank = await getJson<QuestionBank>(`${courseId}/questions.json`);

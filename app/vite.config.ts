@@ -6,8 +6,13 @@ import { fileURLToPath } from 'node:url';
 
 const COURSES_DIR = fileURLToPath(new URL('../courses', import.meta.url));
 
-/** Course data files the app needs (JSON etc). PDFs stay local and are never published. */
-const isCourseDataFile = (file: string) => !file.toLowerCase().endsWith('.pdf');
+/**
+ * Course data files the app needs (JSON). Course materials (PDF, Word, PowerPoint…)
+ * stay on this PC and are never published: anything inside a materials/ folder,
+ * and any file that is not JSON, is skipped.
+ */
+const isCourseDataFile = (file: string) =>
+  file.toLowerCase().endsWith('.json') && !file.split(/[\\/]/).includes('materials');
 
 /**
  * Makes ../courses available to the app at the URL ./courses/...
@@ -66,7 +71,7 @@ export default defineConfig({
       },
       workbox: {
         // Cache the app code + all course JSON so everything works offline.
-        globPatterns: ['**/*.{js,css,html,json,png}'],
+        globPatterns: ['**/*.{js,css,html,json,png,woff2}'],
       },
     }),
   ],
